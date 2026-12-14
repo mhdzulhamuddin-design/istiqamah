@@ -10,14 +10,14 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Signing rilis (`key.properties` + `istiqamah-upload.jks`) | Siap |
 | Versi `1.1.0+3` (`versionCode = 3`) | Siap, naikkan tiap upload |
 | Ikon 512, feature graphic 1024×500, 6 screenshot | Siap secara berkas |
-| Kebijakan privasi HTML/Markdown | Siap: `store/web/privacy-policy.html`, **belum di-hosting** |
+| Kebijakan privasi HTML/Markdown | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/privacy/` |
 | Jawaban Data Safety | Siap: `store/data_safety_answers.md` (ditulis ulang sesuai kode) |
 | Justifikasi izin | Siap: `store/justifikasi_izin.md` (ditulis ulang) |
 | Target SDK | **Siap: 36** (compileSdk & targetSdk sudah dinaikkan) |
 | Format unggahan | **Perlu AAB**, bukan APK |
 | ID AdMob produksi | **BLOKIR: masih ID uji** |
 | Aturan Firestore/Storage | Siap di-deploy: `firestore.rules`, `storage.rules`, `firebase.json` — **belum dipublikasikan** |
-| Penghapusan akun via web | Siap: `store/web/account-deletion.html` (`/hapus-akun`) — **belum di-hosting** |
+| Penghapusan akun via web | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/hapus-akun/` |
 | Dukungan 16 KB page size | Siap: `store/16kb_check.md`, 0 library arm64 bermasalah |
 
 ---
