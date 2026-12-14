@@ -15,7 +15,7 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Justifikasi izin | Siap: `store/justifikasi_izin.md` (ditulis ulang) |
 | Target SDK | **Siap: 36** (compileSdk & targetSdk sudah dinaikkan) |
 | Format unggahan | **Perlu AAB**, bukan APK |
-| ID AdMob produksi | **BLOKIR: masih ID uji** |
+| ID AdMob produksi | **Ditunda sesuai permintaan**: rilis pertama pakai ID uji; ganti di rilis berikutnya (`versionCode` naik) |
 | Aturan Firestore | **Terbit** (14 Des 2026); akses tanpa auth ditolak 403. Storage dihapus, tetap Spark |
 | Penghapusan akun via web | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/hapus-akun/` |
 | Dukungan 16 KB page size | Siap: `store/16kb_check.md`, 0 library arm64 bermasalah |
@@ -32,8 +32,10 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
    flutter build appbundle --release --no-pub
    ```
    Play mewajibkan Android App Bundle untuk aplikasi baru sejak 2021.
-3. **Ganti ID AdMob uji dengan ID produksi.** Default di `build.gradle` adalah
-   `ca-app-pub-3940256099942544~3347511713` (ID uji resmi). Kirim ID asli:
+3. **Ganti ID AdMob uji dengan ID produksi (ditunda).** Rilis pertama sengaja
+   memakai default `ca-app-pub-3940256099942544~3347511713` (ID uji resmi).
+   Sesuai permintaan, ID produksi dipakai setelah aplikasi terbit — dan itu
+   mensyaratkan upload baru dengan `versionCode` lebih tinggi. Kirim ID asli:
    ```powershell
    flutter build appbundle --release --no-pub -PadmobAppId=ca-app-pub-XXXX~YYYY
    ```
