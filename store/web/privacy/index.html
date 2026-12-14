@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kebijakan Privasi â€” Istiqamah</title>
+<title>Kebijakan Privasi - Istiqamah</title>
 <meta name="description" content="Kebijakan privasi aplikasi Istiqamah.">
 <meta name="robots" content="index, follow">
 <style>
@@ -103,132 +103,78 @@ td { color: var(--teks-lembut); }
 </head>
 <body>
 <main>
-<h1>Kebijakan Privasi — Istiqamah</h1>
-<p>Tanggal berlaku: 17 November 2026 Versi: 2.3</p>
-<p>Perubahan dari versi 2.2: menambahkan penjelasan tentang hasil pencarian Masjid Terdekat terakhir yang disimpan di perangkat dan kedaluwarsa setelah 30 hari, agar daftar masjid masih bisa ditampilkan saat internet bermasalah.</p>
-<p>Anda wajib membaca ulang dokumen ini dan memastikan isinya sesuai kenyataan sebelum menerbitkannya. Lebih sedikit klaim lebih aman daripada klaim yang salah.</p>
+<h1>Kebijakan Privasi - Istiqamah</h1>
+<p>Tanggal berlaku: 14 Desember 2026 Versi: 2.4</p>
+<p>Perubahan dari versi 2.3: fitur Masjid Terdekat dan izin GPS sudah dihapus; sinkronisasi cloud sekarang hanya untuk tanggal check-in dan jumlah bintang; foto profil hanya diunggah bila pengguna memilihnya; tautan penghapusan akun berbasis web sudah tersedia.</p>
 <hr>
 <h2>1. Ringkasan</h2>
-<p>Istiqamah adalah aplikasi ibadah. <strong>Aplikasi ini tetap berfungsi penuh tanpa akun dan tanpa internet</strong> untuk membaca Al-Qur'an, jadwal sholat, doa, dzikir, dan Adzan.</p>
+<p>Istiqamah adalah aplikasi ibadah. <strong>Aplikasi tetap berfungsi penuh tanpa akun dan tanpa internet</strong> untuk membaca Al-Qur'an, jadwal shalat, doa, dzikir, panduan shalat, tasbih, dan kalender Hijriah.</p>
 <p>Aplikasi ini <strong>tidak memakai pelacak dan tidak mengumpulkan analitik penggunaan</strong>.</p>
-<p>Sejak versi 2.1, aplikasi menampilkan iklan dari Google AdMob dalam tiga bentuk:</p>
-<ol><li><strong>Iklan banner di dalam isi halaman.</strong> Muncul di bagian bawah halaman:</li></ol>
-<p>Beranda, Bookmark, Riwayat Bacaan, Riwayat Sholat, Statistik Sholat, Doa (daftar bawaan dan daftar online), Panduan Sholat, Kalender Hijriah, Cadangan Data, Unduhan Murottal, Semua Fitur, Pusat Bantuan, dan Tentang Aplikasi.</p>
-<ol><li><strong>Iklan banner di atas tab navigasi.</strong> Muncul melayang tepat di atas bar</li></ol>
-<p>navigasi bawah pada empat tab utama: Beranda, Al-Qur'an, Jadwal Shalat, dan Lainnya. Iklan ini tetap terlihat saat Anda menggulir halaman.</p>
-<ol><li><strong>Iklan pembuka.</strong> Iklan layar penuh yang muncul <strong>sebelum</strong> layar splash</li></ol>
-<p>aplikasi, setiap kali aplikasi dibuka. Urutannya: iklannya tampil lebih dulu, dan setelah ditutup Anda baru melihat layar "Istiqamah" lalu halaman utama.</p>
-<p>Kalau iklannya tidak bisa dimuat - jaringan mati atau layanan iklan sedang gangguan - aplikasi tetap terbuka seperti biasa, dan layar splash langsung tampil.</p>
-<p>Iklan adalah pelengkap dan tidak pernah memblokir isi aplikasi. Data yang diproses pengumpul iklan dijelaskan di bagian 5.6.</p>
-<p>Bila Anda memilih masuk, data bacaan Anda ikut disinkronkan ke cloud agar bisa dilanjutkan di perangkat lain. Data itu disimpan di proyek Firebase milik pengembang, bukan di server Anda sendiri.</p>
-<p>Fitur Masjid Terdekat dapat memakai lokasi GPS bila Anda mengizinkannya. Izin ini opsional. Tanpa akun, data bacaan Anda tidak disinkronkan ke cloud, tetapi fitur yang membutuhkan internet tetap mengirim permintaan yang diperlukan, termasuk koordinat lokasi untuk mencari masjid.</p>
+<p>Aplikasi menampilkan iklan dari Google AdMob:</p>
+<ol><li><strong>Iklan banner</strong> di bagian bawah beberapa halaman, dan di atas navigasi</li></ol>
+<p>bawah pada empat tab utama.</p>
+<ol><li><strong>Iklan pembuka</strong> yang muncul sebelum layar splash setiap kali aplikasi</li></ol>
+<p>dibuka.</p>
+<p>Iklan adalah pelengkap dan tidak pernah memblokasi isi aplikasi. Data yang diproses pengumpul iklan dijelaskan di bagian 5.</p>
+<p>Bila Anda memilih masuk, <strong>hanya tanggal check-in dan jumlah bintang</strong> yang disimpan di akun Firebase Anda. Tanpa akun, bintang selalu 0 dan check-in tidak tersedia.</p>
 <hr>
 <h2>2. Data yang disimpan di perangkat</h2>
-<p>Bila Anda tidak masuk, seluruh data berikut hanya ada di perangkat Anda dan tidak dikirim ke mana pun:</p>
-<div class="tabel-bungkus"><table><tr><th>Data</th><th>Isinya</th><th>Untuk apa</th></tr><tr><td>Penandaan ayat (bookmark)</td><td>Nomor surah dan ayat yang Anda tandai</td><td>Menampilkan daftar ayat yang ditandai</td></tr><tr><td>Riwayat kehadiran sholat</td><td>Tanggal, waktu sholat, dan status yang Anda tandai</td><td>Menghitung statistik kehadiran</td></tr><tr><td>Posisi baca terakhir</td><td>Surah, ayat, halaman, dan juz terakhir dibaca</td><td>Membuka kembali di tempat Anda berhenti</td></tr><tr><td>Riwayat bacaan</td><td>Surah, ayat, waktu, dan durasi membaca</td><td>Menampilkan riwayat dan target</td></tr><tr><td>Catatan tasbih</td><td>Jumlah hitungan dan target dzikir</td><td>Menampilkan progres tasbih</td></tr><tr><td>Lokasi yang dipilih</td><td>Nama kota, lintang (latitude), dan bujur (longitude) dari daftar kota yang disertakan</td><td>Menghitung waktu sholat dan arah kiblat</td></tr><tr><td>Masjid favorit</td><td>Nama, alamat, koordinat, nomor telepon, dan situs masjid yang Anda simpan</td><td>Menampilkan daftar masjid favorit tanpa perlu mencari ulang</td></tr><tr><td>Hasil pencarian Masjid Terdekat terakhir</td><td>Koordinat pusat pencarian, radius, waktu pencarian, dan daftar masjid yang ditemukan</td><td>Menampilkan hasil terakhir saat internet bermasalah</td></tr><tr><td>Setelan</td><td>Tema, ukuran font, kualitas audio, jadwal pengingat</td><td>Menyimpan preferensi Anda</td></tr></table></div>
-<p>Daftar kota berisi sekitar 450 kota <strong>dan disertakan di dalam aplikasi</strong>. Kota itu tetap dipakai untuk jadwal sholat dan arah kiblat.</p>
-<p>Fitur Masjid Terdekat dapat meminta izin lokasi GPS. Izin ini <strong>opsional</strong> dan hanya diminta saat Anda membuka fitur tersebut. Bila diizinkan, aplikasi membaca posisi saat itu untuk mencari masjid di sekitar Anda. Posisi GPS tidak disimpan sebagai riwayat perjalanan. Yang disimpan adalah masjid yang Anda tandai sebagai favorit serta hasil pencarian terakhir: koordinat pusat pencarian, radius, waktu, dan daftar masjid yang ditemukan. Hasil terakhir itu disimpan di perangkat dan kedaluwarsa setelah 30 hari, agar bisa ditampilkan saat internet bermasalah, tidak dikirim ke server pengembang, dan ikut terhapus bila Anda menghapus data aplikasi. Bila izin ditolak, fitur tetap memakai kota tersimpan sebagai pusat pencarian.</p>
-<p>Bila Anda masuk, empat baris pertama pada tabel di atas ikut disinkronkan. Jelaskan rinciannya di bagian 3.</p>
+<p>Bila Anda tidak masuk, seluruh data berikut hanya ada di perangkat Anda dan tidak dikirim ke server:</p>
+<div class="tabel-bungkus"><table><tr><th>Data</th><th>Isinya</th><th>Untuk apa</th></tr><tr><td>Penandaan ayat (bookmark)</td><td>Nomor surah dan ayat yang Anda tandai</td><td>Menampilkan daftar ayat yang ditandai</td></tr><tr><td>Riwayat kehadiran shalat</td><td>Tanggal, waktu shalat, dan status yang Anda tandai</td><td>Menghitung statistik kehadiran</td></tr><tr><td>Posisi baca terakhir</td><td>Surah, ayat, halaman, dan juz terakhir dibaca</td><td>Membuka kembali di tempat Anda berhenti</td></tr><tr><td>Riwayat bacaan</td><td>Surah, ayat, waktu, dan durasi membaca</td><td>Menampilkan riwayat dan target</td></tr><tr><td>Catatan tasbih</td><td>Jumlah hitungan dan target dzikir</td><td>Menampilkan progres tasbih</td></tr><tr><td>Kota yang dipilih</td><td>Nama kota dan koordinat dari daftar yang disertakan</td><td>Menghitung jadwal shalat dan arah kiblat</td></tr><tr><td>Setelan</td><td>Tema, ukuran font, kualitas audio, jadwal pengingat</td><td>Menyimpan preferensi Anda</td></tr><tr><td>Doa dan data Al-Qur'an terunduh</td><td>Berkas lokal untuk dibaca offline</td><td>Membaca tanpa internet</td></tr></table></div>
+<p>Daftar kota disertakan di dalam aplikasi. <strong>Aplikasi tidak memakai GPS</strong> dan tidak meminta izin lokasi.</p>
 <hr>
 <h2>3. Data yang dikirim ke server bila Anda masuk</h2>
-<p>Sinkronisasi hanya berjalan kalau Anda sudah masuk. Tanpa masuk, tidak ada satu pun data di atas yang keluar dari perangkat.</p>
+<p>Sinkronisasi hanya berjalan kalau Anda sudah masuk. Tanpa akun, tidak ada data di atas yang keluar dari perangkat.</p>
 <h3>3.1 Data akun</h3>
-<div class="tabel-bungkus"><table><tr><th>Data</th><th>Sumber</th><th>Untuk apa</th></tr><tr><td>Alamat surel</td><td>Anda, atau akun Google yang Anda pilih</td><td>Mengenali akun Anda dan mengirim tautan reset kata sandi</td></tr><tr><td>Nama profil</td><td>Akun Google, kalau Anda masuk dengan Google</td><td>Menampilkan sapaan di beranda, misalnya "Selamat pagi, Zulham"</td></tr><tr><td>ID pengguna (UID)</td><td>Dibuat otomatis oleh Firebase</td><td>Kunci pemisah data Anda dari data pengguna lain</td></tr></table></div>
-<p>Aplikasi <strong>tidak</strong> membaca atau menyimpan foto profil Google. Aplikasi juga tidak menyimpan kata sandi Anda dalam bentuk apa pun.</p>
-<p>Bila Anda masuk dengan email dan kata sandi, nama profil kosong. Aplikasi memakai bagian alamat surel sebelum tanda <code>@</code> sebagai pengganti nama.</p>
-<h3>3.2 Data yang ikut disinkronkan</h3>
-<p>Empat jenis data berikut dikirim ke cloud supaya bisa dilanjutkan di perangkat lain. Semuanya <strong>dibuat oleh aplikasi sendiri dari aktivitas Anda</strong>, bukan data yang Anda ketik bebas.</p>
-<div class="tabel-bungkus"><table><tr><th>Jenis</th><th>Isi per entri</th></tr><tr><td>Bookmark</td><td>Nomor surah, nomor ayat, waktu penandaan</td></tr><tr><td>Posisi baca terakhir</td><td>Nomor dan nama surah, nomor ayat, halaman, juz, waktu baca</td></tr><tr><td>Riwayat bacaan</td><td>Nomor dan nama surah, nomor ayat, halaman, juz, waktu baca, durasi membaca</td></tr><tr><td>Riwayat sholat</td><td>Tanggal, nama sholat, waktunya, status (sudah / batal / belum), waktu penandaan</td></tr></table></div>
-<p>Aplikasi <strong>tidak</strong> mengirim isi Al-Qur'an, catatan pribadi bebas, atau audio yang Anda dengarkan.</p>
-<h3>3.3 Di mana data itu disimpan</h3>
-<p>Data disimpan di layanan Cloud Firestore dari Google, pada proyek Firebase milik pengembang, dengan struktur:</p>
-<p>``<code> users/{UID}/bookmarks/... users/{UID}/progress/... users/{UID}/history/... users/{UID}/prayerLogs/... </code>``</p>
-<p>Aturan keamanan Firestore mengizinkan Anda membaca dan menghapus data <strong>hanya</strong> pada folder milik UID Anda sendiri. Anda tidak bisa membaca folder UID orang lain, dan tidak ada kode di aplikasi ini yang mencoba melakukannya.</p>
+<div class="tabel-bungkus"><table><tr><th>Data</th><th>Sumber</th><th>Untuk apa</th></tr><tr><td>Alamat surel</td><td>Anda, atau akun Google yang Anda pilih</td><td>Mengenali akun dan reset kata sandi</td></tr><tr><td>Nama profil</td><td><code>displayName</code> akun Google, bila ada</td><td>Menyapa Anda di beranda</td></tr><tr><td>ID pengguna (UID)</td><td>Dibuat otomatis oleh Firebase</td><td>Memisahkan data antar pengguna</td></tr><tr><td>Foto profil</td><td>Hanya bila Anda memilih mengunggahnya</td><td>Menampilkan foto di akun Anda</td></tr></table></div>
+<p>Kata sandi tidak disimpan dalam bentuk yang bisa dibaca. Bila nama profil kosong, aplikasi memakai bagian alamat surel sebelum tanda <code>@</code>.</p>
+<h3>3.2 Data aktivitas</h3>
+<p>Yang dikirim ke server <strong>hanya</strong>:</p>
+<div class="tabel-bungkus"><table><tr><th>Data</th><th>Isi per entri</th></tr><tr><td>Check-in</td><td>Tanggal <code>yyyy-MM-dd</code> di <code>users/{UID}/check_in/</code></td></tr><tr><td>Bintang</td><td>Jumlah bintang pada dokumen <code>users/{UID}</code></td></tr></table></div>
+<p>Bookmark, posisi baca, riwayat bacaan, riwayat shalat, target harian, kota, setelan, doa, dan Al-Qur'an terunduh <strong>tidak</strong> disinkronkan.</p>
+<h3>3.3 Foto profil</h3>
+<p>Foto dibaca dari galeri atau kamera <strong>hanya saat Anda memilih</strong> mengganti foto profil. Berkas diunggah ke Firebase Storage pada <code>profile_photos/{UID}.jpg</code> dan alamatnya disimpan sebagai <code>photoURL</code> di akun Anda. Foto bisa dihapus kapan saja dari pengaturan profil.</p>
 <hr>
 <h2>4. Data yang TIDAK dikumpulkan</h2>
-<p>Aplikasi ini <strong>tidak menyimpan riwayat lokasi GPS</strong> dan <strong>tidak</strong> mengumpulkan:</p>
-<ul><li>Foto profil, kamera, atau galeri Anda</li><li>Analitik penggunaan dan pelaporan galat</li><li>Contacts, berkas, atau catatan pribadi Anda</li><li>Riwayat panggilan atau pesan</li></ul>
-<p><strong>Pengecualian untuk lokasi:</strong> bila Anda mengizinkan lokasi untuk Masjid Terdekat, koordinat saat ini dikirim ke OpenStreetMap melalui Overpass API dan ke server tile OpenStreetMap untuk memenuhi permintaan fitur. Koordinat itu diproses sementara dan tidak disimpan di server pengembang. Rinciannya ada di bagian 5.7.</p>
-<p><strong>Pengecualian untuk iklan:</strong> Google AdMob, yang menampilkan iklan banner di beberapa halaman, dapat mengumpulkan identifier perangkat dan ID iklan sesuai kebijakan Google. Ini diperlukan supaya iklan yang ditampilkan relevan dan tidak diulang terus. Anda bisa menonaktifkan iklan yang dipersonalisasi di setelan perangkat Android Anda. Detailnya ada di bagian 5.6.</p>
-<p>Aplikasi juga tidak memakai cookie atau pelacak pihak ketiga.</p>
-<p>Satu hal yang perlu dijelaskan terbuka: ketika Anda memilih "Masuk dengan Google", layar persetujuan Google dapat menampilkan nama dan alamat surel Anda. Penjelasan itu muncul dari Google sendiri, dan Anda bisa menolak tanpa mempengaruhi sisa aplikasi.</p>
+<p>Aplikasi tidak mengumpulkan:</p>
+<ul><li>lokasi presisi / GPS, riwayat perjalanan, atau koordinat dari perangkat;</li><li>kontak, pesan, riwayat panggilan, berkas, atau catatan pribadi;</li><li>mikrofon atau rekaman audio;</li><li>analitik penggunaan dan pelaporan galat;</li><li>informasi keuangan, kesehatan, ras, politik, atau orientasi.</li></ul>
+<p>Pengecualian untuk iklan: Google AdMob dapat mengumpulkan ID iklan dan identitas perangkat sesuai kebijakan Google. Pengguna dapat mematikan iklan personalisasi di setelan Android.</p>
 <hr>
-<h2>5. Data yang dikirim ke pihak ketiga</h2>
-<p>Selain Firebase di bagian 3, aplikasi ini menghubungi layanan pihak ketiga berikut untuk menjalankan fiturnya.</p>
-<h3>5.1 Aladhan API — untuk jadwal sholat</h3>
-<ul><li><strong>Data yang dikirim:</strong> koordinat kota yang Anda pilih (latitude dan longitude),</li></ul>
-<p>serta stempel waktu</p>
-<ul><li><strong>Tujuan:</strong> menghitung waktu sholat</li><li><strong>Dikendalikan oleh:</strong> Aladhan</li><li><strong>Alamat:</strong> <code>api.aladhan.com</code></li></ul>
-<p>Koordinat yang dikirim berasal dari daftar kota yang disertakan, bukan dari GPS perangkat. Anda dapat menggantinya dengan memilih kota lain.</p>
-<h3>5.2 Islamic Network CDN — untuk audio murottal</h3>
-<ul><li><strong>Data yang dikirim:</strong> permintaan atas berkas audio</li><li><strong>Tujuan:</strong> mengunduh dan memutar rekaman murottal Al-Qur'an</li><li><strong>Dikendalikan oleh:</strong> Islamic Network</li><li><strong>Alamat:</strong> <code>cdn.islamic.network</code></li></ul>
-<h3>5.3 MyQuran API — untuk kumpulan doa</h3>
-<ul><li><strong>Data yang dikirim:</strong> permintaan atas daftar doa</li><li><strong>Tujuan:</strong> mengambil data doa</li><li><strong>Dikendalikan oleh:</strong> MyQuran</li><li><strong>Alamat:</strong> <code>api.myquran.com</code></li></ul>
-<h3>5.4 YouTube — untuk video kajian</h3>
-<ul><li><strong>Data yang dikirim:</strong> permintaan atas thumbnail, dan pemutaran video melalui</li></ul>
-<p>YouTube Player di dalam aplikasi</p>
-<ul><li><strong>Tujuan:</strong> menampilkan video kajian</li><li><strong>Dikendalikan oleh:</strong> Google / YouTube</li><li><strong>Alamat:</strong> <code>i.ytimg.com</code> dan <code>youtube.com</code></li></ul>
-<p>Ketika Anda memutar video kajian, pemutar YouTube di dalam aplikasi dapat mengirim data seperti alamat IP dan jenis peramban ke Google, <strong>seperti umumnya terjadi pada pemutar video YouTube di situs web mana pun</strong>. Metadata tentang video apa yang Anda tonton juga dapat diproses oleh Google.</p>
-<h3>5.5 Firebase Authentication dan Cloud Firestore — untuk akun dan sinkronisasi</h3>
-<ul><li><strong>Data yang dikirim:</strong> data akun dan data sinkronisasi seperti tables pada bagian 3</li><li><strong>Tujuan:</strong> menyimpan akun Anda dan menyinkronkan data antar perangkat</li><li><strong>Dikendalikan oleh:</strong> Google</li><li><strong>Alamat:</strong> layanan Firebase (Authentication dan Cloud Firestore)</li></ul>
-<p>Data dikirim melalui koneksi terenkripsi.</p>
-<h3>5.6 Google AdMob — untuk iklan banner dan iklan pembuka</h3>
-<ul><li><strong>Data yang dikirim:</strong> ID iklan, jenis perangkat, versi sistem operasi, dan tanda waktu</li><li><strong>Tujuan:</strong> menampilkan iklan yang relevan dan membatasi berapa kali iklan yang sama ditayangkan</li><li><strong>Dikendalikan oleh:</strong> Google</li><li><strong>Alamat:</strong> layanan AdMob (<code>com.google.android.gms.ads</code>)</li></ul>
-<p>Ada dua jenis iklan:</p>
-<ul><li><strong>Iklan banner</strong> — muncul sebagai banner di bagian bawah halaman yang</li></ul>
-<p>disebutkan di bagian 1.</p>
-<ul><li><strong>Iklan pembuka (App Open Ad)</strong> — muncul sesaat setelah aplikasi dibuka.</li></ul>
-<p>Untuk iklan pembuka, aplikasi menampilkan iklannya <strong>sebelum</strong> layar splash tampil. Urutannya: iklannya tampil lebih dulu, dan setelah ditutup Anda baru melihat layar "Istiqamah" lalu halaman utama.</p>
-<p>Iklan pembuka muncul <strong>setiap kali aplikasi dibuka</strong>, termasuk pembukaan pertama setelah aplikasi dipasang dan setiap kali Anda menutup lalu membuka kembali aplikasi. Bila Anda sebentar berpindah ke aplikasi lain lalu kembali, iklan itu juga muncul kembali.</p>
-<p>Kalau iklannya tidak bisa dimuat — jaringan mati atau layanan iklan sedang gangguan — layar splash tetap tampil seperti biasa dan Anda langsung masuk ke aplikasi.</p>
-<p>Satu-satunya pengecualian: bila dua iklannya akan tayang dalam waktu kurang dari 15 detik setelah tayangan sebelumnya, yang kedua dilewati. Itu hanya terjadi kalau ada gangguan teknis, bukan karena dua pembukaan yang nyata.</p>
-<p>Isi aplikasi tetap lengkap dan bisa dibaca tanpa iklan termuat.</p>
-<p>Untuk pengguna di Eropa, Google meminta persetujuan sebelum memuat iklan yang dipersonalisasi. Aplikasi ini belum memasang SDK persetujuan (UMP), sehingga iklan yang ditampilkan untuk pengguna di wilayah itu <strong>tidak dipersonalisasi</strong>.</p>
-<p>Anda bisa menonaktifkan iklan yang dipersonalisasi kapan saja lewat setelan iklan di perangkat Android Anda. Iklan tetap muncul, tapi tidak lagi disesuaikan dengan minat Anda.</p>
-<h3>5.7 OpenStreetMap — untuk Masjid Terdekat dan peta</h3>
-<ul><li><strong>Data yang dikirim:</strong> koordinat pusat pencarian dan radius saat Anda membuka Masjid Terdekat; permintaan gambar peta saat peta ditampilkan</li><li><strong>Tujuan:</strong> mencari masjid di sekitar lokasi Anda dan menampilkan peta</li><li><strong>Dikendalikan oleh:</strong> OpenStreetMap Foundation dan penyedia tile OpenStreetMap</li><li><strong>Alamat:</strong> <code>overpass-api.de</code>, <code>overpass.kumi.systems</code>, dan <code>tile.openstreetmap.org</code></li></ul>
-<p>Koordinat lokasi hanya dikirim bila Anda membuka fitur Masjid Terdekat. Bila Anda memberikan izin lokasi, koordinat berasal dari GPS; bila tidak, koordinat berasal dari kota yang sudah Anda pilih. Permintaan peta mengirim area peta yang sedang dilihat dan alamat IP Anda, sebagaimana layanan peta online pada umumnya. Pengembang tidak menyimpan koordinat atau riwayat permintaan peta di servernya sendiri. Hasil pencarian terakhir disimpan di perangkat, bukan di server pengembang, dan dipakai hanya untuk cadangan saat internet bermasalah. Server OpenStreetMap dapat menyimpan log permintaan sesuai kebijakan privasi mereka.</p>
-<h3>5.8 Google Maps — saat Anda membuka rute</h3>
-<ul><li><strong>Data yang dikirim:</strong> koordinat tujuan masjid yang Anda pilih</li><li><strong>Tujuan:</strong> membuka navigasi rute di aplikasi Google Maps</li><li><strong>Dikendalikan oleh:</strong> Google</li><li><strong>Alamat:</strong> <code>google.com/maps</code></li></ul>
-<p>Aplikasi hanya membuka Google Maps setelah Anda menekan tombol rute. Setelah itu, Google Maps berjalan sebagai aplikasi terpisah dan tunduk pada kebijakan privasi Google.</p>
+<h2>5. Pihak ketiga</h2>
+<div class="tabel-bungkus"><table><tr><th>Layanan</th><th>Data yang dikirim</th><th>Tujuan</th></tr><tr><td>Firebase Authentication</td><td>Surel, nama, UID</td><td>Akun dan masuk</td></tr><tr><td>Cloud Firestore</td><td>Tanggal check-in, jumlah bintang</td><td>Data akun antar perangkat</td></tr><tr><td>Firebase Storage</td><td>Foto profil, hanya bila diunggah</td><td>Foto profil</td></tr><tr><td>Google Sign-In</td><td>Surel dan nama saat Anda memilih masuk dengan Google</td><td>Akun</td></tr><tr><td>Aladhan API</td><td>Koordinat kota yang dipilih</td><td>Jadwal shalat</td></tr><tr><td>Islamic Network CDN</td><td>Permintaan berkas audio</td><td>Murottal</td></tr><tr><td>MyQuran API</td><td>Permintaan daftar doa</td><td>Doa online</td></tr><tr><td>YouTube / <code>i.ytimg.com</code></td><td>Permintaan video dan thumbnail</td><td>Kajian</td></tr><tr><td>Google AdMob</td><td>ID iklan, tipe perangkat, versi OS</td><td>Iklan</td></tr></table></div>
+<p>Seluruh lalu lintas memakai koneksi terenkripsi (HTTPS). Aturan Firestore membatasi akses hanya pada folder UID milik sendiri.</p>
 <hr>
-<h2>6. Menghapus data dan menghapus akun</h2>
-<h3>Menghapus akun</h3>
-<p>Bila Anda masuk, buka <strong>Pengaturan → Hapus Akun</strong>. Tombol itu menghapus:</p>
-<ol><li>Seluruh dokumen di Firebase yang berada di folder UID Anda</li><li>Akun Firebase Anda, sehingga Anda tidak bisa masuk lagi dengan akun tersebut</li><li>Bookmark, riwayat bacaan, posisi baca, dan riwayat sholat yang ada di perangkat</li></ol>
-<p>ini</p>
-<p>Penghapusan tidak bisa dibatalkan dan tidak bisa dipulihkan dari backup perangkat.</p>
-<p>Yang <strong>tidak</strong> dihapus: unduhan audio murottal, kota yang Anda pilih, dan setelan aplikasi seperti tema dan ukuran font.</p>
-<h3>Menghapus data lokal saja</h3>
-<p>Bila Anda hanya ingin keluar tanpa menghapus akun, gunakan <strong>Keluar</strong> di Pengaturan. Data lokal Anda tetap ada dan akan ikut kembali begitu Anda masuk lagi.</p>
-<h3>Menghapus semuanya di perangkat</h3>
-<p>Menghapus aplikasi, atau menghapus data aplikasi lewat setelan Android, menghapus seluruh data lokal termasuk berkas audio murottal.</p>
-<h3>Menghapus berkas backup</h3>
-<p>Bila Anda pernah mengekspor cadangan, berkas itu tersimpan di tempat yang Anda pilih sendiri. Hapus dari sana bila tidak dibutuhkan lagi.</p>
-<h3>Menghapus akun dari luar aplikasi</h3>
-<p>Anda juga bisa meminta penghapusan dengan surel ke <strong>appistiqamah@gmail.com</strong>. Sebutkan alamat surel akun Anda.</p>
+<h2>6. Menghapus data dan akun</h2>
+<h3>Di dalam aplikasi</h3>
+<p>Buka <strong>Pengaturan -&gt; Akun -&gt; Hapus Akun</strong>. Tindakan ini menghapus:</p>
+<ul><li>akun Firebase Anda;</li><li>dokumen <code>users/{UID}</code> beserta subkoleksinya, termasuk <code>bookmarks</code>,</li></ul>
+<p><code>progress</code>, <code>history</code>, <code>prayerLogs</code>, dan <code>check_in</code>;</p>
+<ul><li>foto profil di Firebase Storage bila ada.</li></ul>
+<p>Penghapusan tidak bisa dibatalkan.</p>
+<h3>Lewat web</h3>
+<p>Permintaan penghapusan juga bisa diajukan tanpa aplikasi terpasang melalui halaman <strong>Penghapusan Akun</strong> di situs resmi aplikasi. Kirim alamat surel akun ke <code>appistiqamah@gmail.com</code> bila memerlukan bantuan.</p>
+<h3>Data lokal</h3>
+<p>Keluar dari akun tidak menghapus data lokal. Untuk menghapus seluruh data perangkat, hapus data aplikasi lewat Setelan Android atau uninstall aplikasi.</p>
 <hr>
 <h2>7. Cadangan data</h2>
-<p>Anda dapat membuat berkas cadangan sendiri melalui <strong>Pengaturan → Cadangan Data</strong>. Berkas ini disimpan di perangkat Anda, dan Anda yang menentukan apakah berkas tersebut dikirim ke tempat lain, misalnya ke surel atau penyimpanan awan.</p>
-<p>Selain itu, bila Anda mengaktifkan Pencadangan Google di perangkat, Android dapat menyalin data aplikasi ke akun Google Anda. Pengaturan ini dikendalikan oleh sistem Android, bukan oleh aplikasi ini.</p>
+<p>Anda dapat membuat berkas cadangan sendiri lewat <strong>Pengaturan -&gt; Cadangan Data</strong>. Berkas disimpan di perangkat dan Anda yang menentukan tempat penyimpannya. Android juga dapat menyalin data aplikasi bila Pencadangan Google aktif; pengaturan itu dikendalikan sistem, bukan aplikasi.</p>
 <hr>
 <h2>8. Izin yang diminta</h2>
-<div class="tabel-bungkus"><table><tr><th>Izin</th><th>Alasan</th></tr><tr><td>Notifikasi</td><td>Menampilkan waktu sholat, adzan, dan pengingat yang Anda konfigurasi</td></tr><tr><td>Layar penuh (saat perangkat terkunci)</td><td>Menampilkan adzan yang sedang berbunyi</td></tr><tr><td>Alarm tepat waktu</td><td>Menampilkan notifikasi sholat tepat pada waktunya</td></tr><tr><td>Layanan latar belakang untuk media</td><td>Agar murottal tetap berbunyi saat Anda keluar dari aplikasi</td></tr><tr><td>Membangunkan kembali setelah perangkat dinyalakan</td><td>Memulihkan jadwal notifikasi setelah perangkat dinyalakan ulang</td></tr><tr><td>Getaran</td><td>Memberi getaran saat adzan berbunyi</td></tr><tr><td>Internet</td><td>Mengambil jadwal sholat, data doa, audio murottal, video kajian, data masjid, dan gambar peta</td></tr><tr><td>Lokasi (presisi dan perkiraan)</td><td>Mencari masjid di sekitar Anda. <strong>Opsional</strong>, hanya diminta saat membuka Masjid Terdekat; bila ditolak, aplikasi memakai kota tersimpan</td></tr></table></div>
-<p>Aplikasi ini <strong>tidak meminta</strong> izin kamera, mikrofon, atau akses kontak. Izin lokasi tidak diminta saat aplikasi dibuka dan tidak dipakai untuk jadwal sholat atau kiblat, yang tetap memakai kota pilihan Anda.</p>
+<div class="tabel-bungkus"><table><tr><th>Izin</th><th>Alasan</th></tr><tr><td>Notifikasi</td><td>Waktu shalat, adzan, dan pengingat</td></tr><tr><td>Layar penuh</td><td>Menampilkan adzan saat perangkat terkunci</td></tr><tr><td>Alarm tepat waktu</td><td>Notifikasi shalat tepat waktu; ada fallback bila ditolak</td></tr><tr><td>Layanan latar belakang media</td><td>Murottal tetap berbunyi saat aplikasi ditutup</td></tr><tr><td>Bangun setelah reboot</td><td>Memulihkan jadwal notifikasi</td></tr><tr><td>Getaran</td><td>Isyarat saat adzan</td></tr><tr><td>Internet</td><td>Jadwal shalat, doa, murottal, kajian, akun, dan iklan</td></tr><tr><td>Kamera</td><td>Opsional, hanya untuk foto profil</td></tr></table></div>
+<p>Aplikasi <strong>tidak</strong> meminta izin lokasi, mikrofon, atau kontak.</p>
 <hr>
 <h2>9. Anak</h2>
-<p>Aplikasi ini tidak dirancang untuk anak di bawah 13 tahun dan tidak mengumpulkan informasi pribadi yang dapat diidentifikasi dari anak.</p>
-<p>Bila Anda menyerahkan perangkat kepada anak, fitur akun tetap perlu dilindungi dengan cara Anda sendiri, misalnya dengan tidak menyimpan sesi masuk.</p>
+<p>Aplikasi tidak dirancang untuk anak di bawah 13 tahun dan tidak mengumpulkan informasi pribadi yang dapat diidentifikasi dari anak.</p>
 <hr>
 <h2>10. Perubahan kebijakan</h2>
-<p>Jika kebijakan ini diubah, aplikasi akan menampilkan tanggal berlaku yang baru di layar ini. Perubahan besar akan diberi tahu melalui aplikasi sebelum berlaku.</p>
+<p>Jika kebijakan diubah, tanggal berlaku pada halaman ini diperbarui. Perubahan besar diberi tahu melalui aplikasi.</p>
 <hr>
 <h2>11. Kontak</h2>
-<p>Untuk pertanyaan mengenai kebijakan privasi ini, hubungi kami lewat alamat surel di bawah. Alamat yang sama dipakai di dalam aplikasi.</p>
-<p><strong>Surel:</strong> appistiqamah@gmail.com</p>
+<p>Pertanyaan mengenai kebijakan privasi: <strong>appistiqamah@gmail.com</strong>.</p>
 <hr>
-<h2>Lampiran — Bukti teknis</h2>
-<div class="tabel-bungkus"><table><tr><th>Klaim</th><th>Lokasi kode</th></tr><tr><td>Tidak ada analitik maupun pelacak</td><td>Tidak ada dependensi tersebut di <code>pubspec.yaml</code></td></tr><tr><td>Iklan banner AdMob</td><td><code>lib/features/ads/banner_iklan.dart</code>, ID uji di <code>BannerIklan.idUji</code>, App ID di <code>android/app/src/main/AndroidManifest.xml</code></td></tr><tr><td>GPS opsional untuk Masjid Terdekat</td><td><code>lib/features/masjid/lokasi_service.dart</code>, <code>Geolocator.requestPermission</code> dan <code>getCurrentPosition</code>; izin di <code>android/app/src/main/AndroidManifest.xml</code></td></tr><tr><td>Pencarian masjid lewat Overpass</td><td><code>lib/features/masjid/masjid_service.dart</code>, endpoint <code>overpass-api.de</code> dan <code>overpass.kumi.systems</code></td></tr><tr><td>Tile peta dari OpenStreetMap</td><td><code>lib/features/masjid/masjid_terdekat_page.dart</code>, <code>TileLayer</code> dengan <code>tile.openstreetmap.org</code></td></tr><tr><td>Rute diserahkan ke Google Maps</td><td><code>lib/features/masjid/masjid_terdekat_page.dart</code>, <code>_bukaRute</code></td></tr><tr><td>Hanya <code>displayName</code> dan <code>email</code> yang dibaca dari akun</td><td><code>lib/features/home/home_page.dart</code>, fungsi <code>_namaPengguna</code></td></tr><tr><td>Tidak ada akses foto profil</td><td>Tidak ada <code>photoURL</code> di seluruh <code>lib/</code></td></tr><tr><td>Data yang disinkronkan persis empat koleksi itu</td><td><code>lib/core/sync/sinkronisasi_service.dart</code>, header kelas</td></tr><tr><td>Penghapusan akun mencakup keempat koleksi itu</td><td><code>lib/core/auth/hapus_akun.dart</code>, <code>koleksiDiketahui</code></td></tr><tr><td>Aturan keamanan membatasi ke UID sendiri</td><td><code>store/firestore_rules.txt</code></td></tr><tr><td>Data lokal</td><td>Tabel <code>istiqamah_reading.db</code> dan <code>istiqamah_prayer.db</code>, serta SharedPreferences</td></tr><tr><td>Izin yang diminta</td><td><code>Permission.notification</code> dan <code>Permission.scheduleExactAlarm</code> di <code>lib/main.dart</code>; izin lokasi Android diminta dari <code>lib/features/masjid/lokasi_service.dart</code></td></tr></table></div>
+<h2>Lampiran - bukti teknis</h2>
+<div class="tabel-bungkus"><table><tr><th>Klaim</th><th>Lokasi kode</th></tr><tr><td>Tidak ada GPS / izin lokasi</td><td><code>AndroidManifest.xml</code> tidak memuat <code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code></td></tr><tr><td>Data server hanya check-in dan bintang</td><td><code>CheckInService</code>, <code>StarService</code></td></tr><tr><td>Foto profil opsional</td><td><code>FotoProfilService</code>, <code>profile_photos/{uid}.jpg</code></td></tr><tr><td>Izin dan kebijakan ini</td><td><code>store/data_safety_answers.md</code>, <code>store/justifikasi_izin.md</code></td></tr><tr><td>Halaman web publik</td><td><code>store/web/privacy/</code>, <code>store/web/hapus-akun/</code></td></tr></table></div>
+<p>Berkas ini dibuat dari dokumen markdown di proyek. Jalankan <code>powershell -File tool\md_ke_html.ps1</code> untuk memperbaruinya. Hak cipta 2026.</p>
 <div class="kaki">
   <p>Berkas ini dibuat dari dokumen markdown di proyek, bukan disalin manual.
   Jalankan <code>powershell -File tool\md_ke_html.ps1</code> untuk memperbaruinya.</p>

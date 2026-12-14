@@ -171,7 +171,7 @@ $html = @"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$Judul — $Apk</title>
+<title>$Judul - $Apk</title>
 <meta name="description" content="Kebijakan privisi aplikasi $Apk.">
 <meta name="robots" content="index, follow">
 <style>
