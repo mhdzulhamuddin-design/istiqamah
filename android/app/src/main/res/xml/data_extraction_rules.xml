@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aturan backup data aplikasi untuk Android 12 dan yang lebih baru
+  (android:dataExtractionRules).
+
+  Prinsipnya: pakai <include>, bukan <exclude>.
+
+  Begitu <include> dipakai, apa pun yang tidak disebut otomatis TIDAK ikut
+  backup. Versi pertama berkas ini memakai cara sebaliknya, yaitu <exclude>
+  untuk folder murottal dan backup, tanpa pernah menulis <include> untuk
+  domain "file". Gradle menolaknya dengan:
+
+      Error: murottal is not in an included path [FullBackupContent]
+
+  Yang ikut backup:
+    - database : istiqamah_reading.db (progres dan riwayat bacaan) dan
+                 istiqamah_prayer.db (riwayat kehadiran sholat)
+    - sharedpref : bookmark yang sudah pindah ke database, serta setelan
+                 pengguna seperti tema, ukuran font, dan jadwal pengingat
+
+  Yang TIDAK ikut, tanpa perlu aturan tambahan:
+    - folder murottal   : unduhan audio, bisa diunduh ulang dan ukurannya besar
+    - folder backup     : salinan dari backup ini sendiri, tidak ada gunanya
+    - cache jadwal sholat : diambil ulang dari jaringan saat dibutuhkan
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="istiqamah_reading.db" />
+        <include domain="database" path="istiqamah_prayer.db" />
+        <include domain="sharedpref" path="." />
+        <!--
+          Berkas -wal dan -shm adalah jurnal SQLite yang sedang dipakai.
+          Menyalinnya saat aplikasi sedang berjalan bisa menghasilkan salinan
+          yang tidak konsisten, jadi keduanya dikecualikan. Isi database
+          tetap aman karena Drift menutup jurnal sebelum selesai menulis.
+        -->
+        <exclude domain="database" path="istiqamah_reading.db-wal" />
+        <exclude domain="database" path="istiqamah_reading.db-shm" />
+        <exclude domain="database" path="istiqamah_prayer.db-wal" />
+        <exclude domain="database" path="istiqamah_prayer.db-shm" />
+    </cloud-backup>
+
+    <!--
+      Perpindahan perangkat (mis. lewat pencadangan Google saat ganti HP)
+      memakai aturan serupa, tapi tanpa mengecualikan jurnal SQLite. Pada
+      transfer perangkat aplikasi tidak sedang berjalan, jadi jurnal masih
+      konsisten dan ikut menyertanya tidak masalah.
+    -->
+    <device-transfer>
+        <include domain="database" path="istiqamah_reading.db" />
+        <include domain="database" path="istiqamah_prayer.db" />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

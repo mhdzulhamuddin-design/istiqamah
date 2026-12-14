@@ -1,0 +1,126 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+    // Membaca android/app/google-services.json. Tanpa plugin ini berkas
+    // konfigurasi Firebase diabaikan dan Firebase.initializeApp() gagal.
+    id "com.google.gms.google-services"
+}
+
+// Kredensial rilis dibaca dari android/key.properties. Berkas itu tidak ikut
+// ke dalam version control (lihat .gitignore). Kalau berkasnya hilang,
+// build --release memakai signing config debug agar tetap bisa dijalankan
+// untuk pengembangan, tapi berkas hasil itu TIDAK boleh diunggah ke Play
+// Store.
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+// App ID AdMob untuk manifest. Default-nya ID uji resmi Google supaya build
+// debug tetap menampilkan iklan contoh tanpa akun AdMob.
+// Untuk rilis, timpa lewat property Gradle:
+//   flutter build apk --release -PadmobAppId=ca-app-pub-XXXX~YYYY
+def admobAppId = project.findProperty('admobAppId') ?: 'ca-app-pub-3940256099942544~3347511713'
+
+// `--split-per-abi` dari Flutter mengirim property ini. Split dipakai hanya
+// saat diminta supaya build harian tetap menghasilkan satu APK.
+def splitPerAbi = project.findProperty('split-per-abi') == 'true'
+
+android {
+    // Namespace harus sama persis dengan package MainActivity.
+    namespace = "app.istiqamah.app"
+    // Play Store mewajibkan target API 36 sejak 31 Agustus 2026. Flutter 3.27
+    // masih membawa nilai 35, jadi ditimpa eksplisit. Platform android-36
+    // sudah terpasang di SDK lokal.
+    compileSdk = 36
+    ndkVersion = "27.0.12077973"
+
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        applicationId = "app.istiqamah.app"
+        // Firebase Auth 23.x menolak minSdk di bawah 23. Nilai ini dinaikkan
+        // dari default Flutter (21) karena firebase_auth menjadikannya syarat
+        // wajib, bukan sekadar saran.
+        minSdk = 23
+        targetSdk = 36
+
+        // Pakai += supaya placeholder applicationName dari Flutter tidak
+        // ikut tertimpa. Assign dengan = menghapusnya dan membuat manifest
+        // gagal di-build dengan pesan "no value for <applicationName>".
+        manifestPlaceholders += [admobAppId: admobAppId]
+
+        // Sumber kebenaran versi ada di pubspec.yaml (`version: 1.1.0+2`).
+        // Flutter Gradle Plugin menerjemahkannya jadi versionCode/versionName,
+        // jadi cukup naikkan angka di pubspec saat rilis berikutnya.
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        if (keystorePropertiesFile.exists()) {
+            create("rilis") {
+                keyAlias = keystoreProperties['keyAlias']
+                keyPassword = keystoreProperties['keyPassword']
+                storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                storePassword = keystoreProperties['storePassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Pakai keystore rilis kalau tersedia. Kalau tidak, tetap pakai
+            // debug supaya `flutter run --release` tidak langsung gagal saat
+            // kredensial belum disiapkan.
+            signingConfig = keystorePropertiesFile.exists()
+                ? signingConfigs.rilis
+                : signingConfigs.debug
+            // Flutter hanya-vs debug punya kode yang bisa dibongkar atau
+            // di-profile, dan Play Store menolak aplikasinya.
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
+            // Tanpa applicationIdSuffix supaya package name tetap cocok
+            // dengan google-services.json (Firebase).
+        }
+    }
+
+    // Default: satu APK agar tidak ada duplikat saat install manual.
+    // Dengan `flutter build apk --split-per-abi`, hasilnya dipisah per
+    // arsitektur ARM saja (x86 tidak dipakai di ponsel).
+    splits {
+        abi {
+            enable splitPerAbi
+            if (splitPerAbi) {
+                reset()
+                include 'armeabi-v7a', 'arm64-v8a'
+                universalApk false
+            }
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4"
+}

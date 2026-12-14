@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Berkas keep sumber daya. Dipakai shrinkResources saat build release.
+
+  Kenapa berkas ini wajib ada
+  ===========================
+
+  Tanpa berkas ini, ADZAN TIDAK PERNAH BERBUNYU di build release.
+
+  Bukti dari perangkat (Samsung SM-A546E, Android 16, 2 Oktober 2026, 02:50):
+
+      GAGAL menjadwalkan notifikasi id=1 "Waktu Shalat Subuh":
+        PlatformException(invalid_sound,
+          The resource adzan could not be found)
+
+  Kelima id (1 sampai 5, yaitu Subuh sampai Isya) gagal dengan pesan sama
+  persis.
+
+  Penyebabnya: shrinkResources=true melihat res/raw/adzan.mp3 sebagai file yang
+  tidak dirujuk kode Java, lalu menggantinya dengan file kosong 0 byte.
+  Plugin flutter_local_notifications mencari suara lewat
+  RawResourceAndroidNotificationSound('adzan'), yang berubah menjadi
+
+      android.resource://app.istiqamah.app/raw/adzan
+
+  Karena isinya sudah jadi file kosong, penjadwalan gagal dan adzan tidak
+  pernah berbunyi.
+
+  Build debug selalu normal, karena shrinkResources hanya jalan di release.
+  Persis kelas bug yang paling berbahaya: terlihat benar saat pengembangan,
+  hilang total saat rilis.
+
+  Kenapa memakai tools:keep, bukan aturan ProGuard
+  ===============================================
+
+  Aturan -keep di proguard-rules.pro tidak berlaku di sini. Yang hilang
+  adalah FILE sumber daya, bukan kelas Java. Dua opsi ProGuard yang pernah
+  dicoba dan ditolak R8:
+
+      -keepraw **/raw/adzan.mp3          -> Unknown option "-keepraw"
+      -keepresourcefiles **/raw/adzan    -> Unknown option "-keepresourcefiles"
+
+  Satu-satunya cara resmi adalah tools:keep di berkas ini.
+
+  Catatan penting
+  ===============
+
+  Jangan menuliskan ekstensi file. Tulis "@raw/adzan", bukan
+  "@raw/adzan.mp3". Kalau ekstensi ikut ditulis, aturannya diabaikan diam-diam
+  dan sumber dayanya tetap dibuang.
+
+  Verifikasi: build/outputs/mapping/release/resources.txt. Cari "adzan". Kalau
+  muncul sebagai "Skipped unused resource", aturan ini belum bekerja.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/adzan"
+    tools:shrinkMode="safe" />

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "240533670226",
+    "project_id": "appistiqamah-5798f",
+    "storage_bucket": "appistiqamah-5798f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:240533670226:android:4b94782d267d0ccc22528b",
+        "android_client_info": {
+          "package_name": "app.istiqamah.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "240533670226-uhcg8vlighjhb6uqh1nl6lvsn6c62u8j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.istiqamah.app",
+            "certificate_hash": "2bae2acf8f5658ffc1e773c7cb9e24ad8767c6d7"
+          }
+        },
+        {
+          "client_id": "240533670226-397ojj91in157jf055283b12clkfell6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfPE_OfEWR4dNDlZqbs_f-LLozgwNk_Dc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "240533670226-397ojj91in157jf055283b12clkfell6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,184 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Internet: jadwal shalat & Al-Qur'an (wajib untuk build rilis). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Notifikasi waktu shalat & pengingat (Android 13+ minta izin runtime). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Full-screen adzan popup di layar kunci (Android 14+ wajib). -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+    <!-- Penjadwalan notifikasi tepat waktu. Izin runtime diminta di main.dart.
+         USE_EXACT_ALARM sengaja TIDAK dipakai: Play Store membatasi izin itu
+         hanya untuk aplikasi alarm/timer/kalender, jadi keberadaannya bisa
+         membuat aplikasi pengingat sholat ditolak. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- Pemutar murottal latar belakang (just_audio_background / audio_service). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <!-- Edit foto profil: opsional, hanya dipakai jika pengguna memilih kamera. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <application
+        android:label="Istiqamah"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true"
+          android:allowBackup="true"
+          android:fullBackupContent="true"
+          android:dataExtractionRules="@xml/data_extraction_rules">
+        <!--
+          Matikan Impeller (backend Vulkan) demi kestabilan.
+
+          Alasan: pada perangkat Exynos/Mali, Impeller-Vulkan mengalami crash
+          native saat activity dihancurkan (mis. saat aplikasi ditutup lewat
+          tombol back), di dalam driver GPU:
+
+            F/libc: FORTIFY: pthread_mutex_lock called on a destroyed mutex
+            Fatal signal 6 (SIGABRT) in tid ... (DartWorker)
+              #04 vulkan::device::remove_slot_data   (libGLES_mali.so)
+              #05 vkDestroyImageView
+              #06 libflutter.so
+
+          Dengan Impeller mati, engine memakai Skia + OpenGL ES yang jauh
+          lebih matang di perangkat ini. Rendering tetap 60fps untuk kebutuhan
+          aplikasi ini (teks, gradien, VideoPlayer).
+        -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
+        <!-- ID Aplikasi AdMob. WAJIB ada: tanpa ini, AdMob melempar
+             "The Google Mobile Ads SDK was initialized incorrectly" saat
+             pertama kali dimuat.
+
+             Nilainya disuntik dari build.gradle lewat manifestPlaceholder.
+             Default-nya ID UJI Google agar debug tetap menampilkan iklan
+             contoh. Untuk rilis, kirim ID asli lewat:
+               flutter build apk dengan mode release dan -PadmobAppId=ca-app-pub-XXXX~YYYY
+             ID uji di produksi melanggar aturan AdMob. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+        <activity
+            android:name="com.ryanheise.audioservice.AudioServiceActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- Pemutar murottal latar belakang: layanan notifikasi media. -->
+        <service
+            android:name="com.ryanheise.audioservice.AudioService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true"
+            tools:ignore="Instantiatable">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.ryanheise.audioservice.MediaButtonReceiver"
+            android:exported="true"
+            tools:ignore="Instantiatable">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+        <!-- Notifikasi terjadwal: bangun kembali setelah reboot. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver"
+            android:exported="false"
+            tools:ignore="Instantiatable" />
+        <!-- Receiver yang BENAR-BENAR menampilkan notifikasi terjadwal.
+             WAJIB ada: sejak flutter_local_notifications v17, plugin tidak
+             lagi mendeklarasikan receiver apa pun di manifest-nya, sehingga
+             aplikasi harus menuliskannya sendiri. Tanpa baris ini, AlarmManager
+             tetap menembak tepat waktu tetapi tidak ada yang menangkap
+             broadcast-nya, jadi notifikasi tidak pernah muncul sama sekali
+             tanpa satu pun error. Receiver Boot hanya memulihkan jadwal,
+             bukan menampilkan notifikasi. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false"
+            tools:ignore="Instantiatable" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false"
+            tools:ignore="Instantiatable">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+        <!-- Widget shalat & streak Istiqamah. -->
+        <receiver
+            android:name="app.istiqamah.app.WidgetShalatProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shalat_info" />
+        </receiver>
+        <!-- Ringkasan ibadah hari ini: shalat, Al-Qur'an, dzikir, murottal. -->
+        <receiver
+            android:name="app.istiqamah.app.WidgetIbadahProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ibadah_info" />
+        </receiver>
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Kirim Masukan: tanpa ini, intent mailto: tidak terlihat oleh
+             aplikasi sejak Android 11 (package visibility), sehingga
+             launchUrl dari url_launcher gagal membuka aplikasi email. -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
+        <!-- Google Sign-In: Credential Manager mencari Google Play Services
+             dengan cara membaca daftar paket yang terpasang. Mulai Android 11,
+             aplikasi tidak bisa melihat paket yang tidak disebutkannya, dan
+             pencarian yang tidak menemukan apa-apa membuat authenticate()
+             gagal tanpa pesan. Menyebut com.google.android.gms membuat
+             Play Services terlihat oleh sistem. -->
+        <package android:name="com.google.android.gms"/>
+    </queries>
+</manifest>

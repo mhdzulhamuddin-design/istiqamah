@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Aturan keamanan Cloud Firestore untuk Istiqamah.
+//
+// WAJIB dipakai sebelum aplikasi dirilis ke pengguna lain. Mode test
+// yang dipakai saat pengembangan mengizinkan SEMUA orang membaca dan menulis
+// SELURUH database, dan kedaluwarsa 30 hari setelah dibuat. Kalau aplikasi
+// rilis dengan mode test, data pengguna satu dapat dibaca dan dihapus akun
+// mana pun yang tahu nama proyeknya.
+//
+// Prinsipnya satu saja: pengguna hanya boleh menyentuh datanya sendiri.
+// Seluruh data aplikasi berada di users/{uid}/..., jadi satu aturan di bawah
+// sudah menutup semua kasus tanpa perlu mengizinkan koleksi lain.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Data milik satu pengguna. uid diambil dari Firebase Auth, bukan dari
+    // path, jadi pengguna tidak bisa mengarang uid orang lain.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null
+                        && request.auth.uid == userId;
+    }
+
+    // Koleksi lain yang tidak ada di aplikasi ini. Default-nya menolak,
+    // sehingga kalau suatu saat ada koleksi baru, kelalaian tidak otomatis
+    // membuka data.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

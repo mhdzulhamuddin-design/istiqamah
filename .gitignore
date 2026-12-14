@@ -1,0 +1,21 @@
+.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Kredensial rilis. Berkas ini TIDAK BOLEH masuk ke dalam version control:
+# kalau bocor, orang lain bisa menandatangani rilis pretended sebagai Anda,
+# dan keystore yang hilang berarti aplikasi tidak bisa pernah diperbarui lagi.
+android/key.properties
+*.jks
+*.keystore
+
+# Berkas sementara pengujian dan hasil build yang tidak perlu disimpan.
+test/.sementara_*
+test/.tmp_*
+test/golden/

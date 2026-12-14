@@ -1,0 +1,186 @@
+/// Padanan Bahasa Inggris untuk teks antarmuka yang tersisa.
+///
+/// Kunci adalah teks Bahasa Indonesia persis seperti yang ditulis di widget.
+/// Widget cukup memanggil `strings(context).terjemah(teksAsli)`.
+const Map<String, String> terjemahanInggris = <String, String>{
+  // Grup fitur
+  'Sholat & Ibadah': 'Prayer & Worship',
+  'Doa & Dzikir': 'Prayers & Remembrance',
+  'Waktu & Navigasi': 'Time & Navigation',
+  'Murottal': 'Recitation',
+  'Kabar': 'News',
+  'Bantuan': 'Help',
+  'Lainnya': 'More',
+  'Semua': 'All',
+
+  // Judul fitur
+  'Lanjut Baca': 'Continue Reading',
+  'Bookmark': 'Bookmarks',
+  'Riwayat Bacaan': 'Reading History',
+  'Jadwal Shalat': 'Prayer Schedule',
+  'Istiqamah': 'Istiqamah',
+  'Pengingat Sholat': 'Prayer Reminders',
+  'Panduan Sholat': 'Prayer Guide',
+  'Riwayat Sholat': 'Prayer History',
+  'Statistik Sholat': 'Prayer Statistics',
+  'Ubah Lokasi': 'Change Location',
+  'Alarm Adzan': 'Adhan Alarm',
+  'Doa': 'Prayers',
+  'Tasbih': 'Tasbih',
+  'Kalender Hijriah': 'Hijri Calendar',
+  'Arah Kiblat': 'Qibla Direction',
+  'Pemutar Murottal': 'Recitation Player',
+  'Unduhan Murottal': 'Recitation Downloads',
+  'Pengaturan Murottal': 'Recitation Settings',
+  'Pusat Bantuan': 'Help Center',
+  'Cadangan Data': 'Data Backup',
+  'Kebijakan Privasi': 'Privacy Policy',
+  'Kirim Masukan': 'Send Feedback',
+  'Tentang Aplikasi': 'About App',
+  'Kabar Islam': 'Islamic News',
+  'Kajian': 'Lectures',
+  'Sholat': 'Prayer',
+  'Dzikir': 'Dhikr',
+  ' ayat': ' verses',
+  ' mnt': ' min',
+
+  // Subtitle fitur
+  '114 surah & 30 juz lengkap dengan terjemahan':
+      '114 surah & 30 juz with translation',
+  'Kembali ke ayat terakhir yang dibaca': 'Resume from your last read verse',
+  'Ayat yang sudah kamu tandai': 'Verses you bookmarked',
+  'Riwayat ayat yang pernah dibaca': 'History of verses you read',
+  'Waktu shalat lima waktu hari ini': "Today's five prayer times",
+  'Streak dan target ibadah harianmu': 'Your daily worship streak and goals',
+  'Notifikasi sebelum & sesudah waktu shalat':
+      'Notifications before & after prayer times',
+  'Cara wudhu, syarat, dan tata cara tiap shalat':
+      'Wudu, requirements, and steps for each prayer',
+  'Catatan kehadiran shalat harian, mingguan, bulanan':
+      'Daily, weekly, and monthly prayer log',
+  'Rekap absen shalat': 'Prayer attendance summary',
+  'Pilih kota untuk jadwal shalat & kiblat':
+      'Choose a city for prayer times & qibla',
+  'Alarm azan untuk waktu shalat': 'Adhan alarm for prayer times',
+  'Kumpulan doa harian': 'Collection of daily prayers',
+  'Tasbih digital dengan penghitung': 'Digital tasbih with counter',
+  'Tanggal hijriah & jadwal bulanan': 'Hijri date & monthly schedule',
+  'Menentukan arah kiblat dengan kompas': 'Find the qibla with a compass',
+  "Dengarkan murattal ayat Al-Qur'an": 'Listen to Quran recitation',
+  'Kelola unduhan offline per surah': 'Manage offline downloads per surah',
+  'Sinkronisasi ayat, auto scroll, repeat, smart continue':
+      'Verse sync, auto scroll, repeat, smart continue',
+  'Jawaban untuk pertanyaan yang sering diajukan':
+      'Answers to frequently asked questions',
+  'Simpan dan pulihkan bookmark, riwayat, dan setelan':
+      'Back up and restore bookmarks, history, and settings',
+  'Data yang dikumpulkan dan disimpan': 'Data collected and stored',
+  'Saran fitur, laporan bug, atau pertanyaan':
+      'Feature ideas, bug reports, or questions',
+  'Versi, fitur, dan sumber data': 'Version, features, and data sources',
+  'Berita terbaru dari Khazanah Republika':
+      'Latest news from Khazanah Republika',
+  'Kumpulan ceramah dan video kajian Islami':
+      'Collection of Islamic lectures and videos',
+  'Temukan masjid di sekitar dan buka rutenya':
+      'Find nearby mosques and open directions',
+
+  // Pengaturan
+  'Suara & Audio': 'Sound & Audio',
+  'Target Aktivitas': 'Activity Goals',
+  'Bantuan & Tentang': 'Help & About',
+  'Tema Aplikasi': 'App Theme',
+  'Ubah warna header': 'Change header color',
+  'Tema Tampilan': 'Display Theme',
+  'Gelap': 'Dark',
+  'Terang': 'Light',
+  'Ukuran Font Arab': 'Arabic Font Size',
+  'Atur ukuran teks Arab': 'Adjust Arabic text size',
+  'Ukuran Font Terjemahan': 'Translation Font Size',
+  'Atur ukuran teks terjemahan': 'Adjust translation text size',
+  'Jenis Font Arab': 'Arabic Font Type',
+  'Pilih jenis font Arab': 'Choose Arabic font type',
+  'Tampilkan Terjemahan': 'Show Translation',
+  'Tampilkan terjemahan di halaman baca':
+      'Show translation on the reading page',
+  'Tampilkan Transliterasi': 'Show Transliteration',
+  'Tampilkan tulisan Latin (opsional)': 'Show Latin text (optional)',
+  'Pengaturan Murottal Lanjutan': 'Advanced Recitation Settings',
+  'Pengingat sebelum & setelah waktu shalat':
+      'Reminders before & after prayer times',
+  'Berlaku untuk header Jadwal Shalat, Al-Qur\'an, Kalender, dan Pengaturan':
+      'Applies to Prayer Schedule, Quran, Calendar, and Settings headers',
+  'Hapus akun?': 'Delete account?',
+  'Sinkronkan sekarang': 'Sync now',
+  'Keluar': 'Sign out',
+  'Hapus Akun': 'Delete Account',
+  'Data di perangkat ini tetap ada.': 'Data on this device is kept.',
+  'Belum masuk': 'Not signed in',
+  'Masuk atau Daftar': 'Sign in or Sign up',
+  'Akun Anda': 'Your account',
+  'Tersinkron': 'Synced',
+  'Menyinkronkan...': 'Syncing...',
+  'Sinkronisasi gagal': 'Sync failed',
+  'Belum disinkronkan': 'Not synced',
+  'Edit profil': 'Edit profile',
+  'Hapus akun': 'Delete account',
+  'Baru saja disinkronkan': 'Just synced',
+  'Pilih kategori': 'Choose a category',
+  'Isi masukan': 'Feedback content',
+  'Tidak ada aplikasi email': 'No email app',
+  'Terakhir diperbarui: versi 1.1.0': 'Last updated: version 1.1.0',
+  'Agenda Hijriah Terdekat': 'Upcoming Hijri Event',
+
+  // Tombol & pesan umum
+  'Masuk': 'Sign in',
+  'Masuk dulu': 'Sign in first',
+  'Masuk dengan Google dibatalkan.': 'Google sign-in was cancelled.',
+  'Kirim': 'Send',
+  'Kirim Tautan': 'Send Link',
+  'Kirim Tautan Reset Sandi': 'Send Password Reset Link',
+  'Batal': 'Cancel',
+  'Simpan': 'Save',
+  'Hapus': 'Delete',
+  'Hapus Semua': 'Delete All',
+  'Hapus Semua Unduhan': 'Delete All Downloads',
+  'Hapus Semua Unduhan?': 'Delete all downloads?',
+  'Hapus unduhan?': 'Delete download?',
+  'Hapus berkas backup?': 'Delete backup file?',
+  'Hapus semua pemberitahuan?': 'Delete all notifications?',
+  'Hapus pencarian': 'Clear search',
+  'Unduhan dibatalkan': 'Download cancelled',
+  'Unduhan surah dihapus': 'Surah download deleted',
+  'Simpan dan pulihkan data Anda': 'Back up and restore your data',
+  'Tidak ada unduhan': 'No downloads',
+  'Tidak bisa membuka tautan berita': 'Could not open the news link',
+  'Email masukan dibuka di aplikasi Anda': 'Feedback email opened in your app',
+  'Lihat Semua': 'See All',
+  'Lihat semua fitur': 'See all features',
+  'Lihat Jadwal Shalat': 'View Prayer Schedule',
+  'Riwayat': 'History',
+  'Statistik': 'Statistics',
+  'Ubah': 'Change',
+  'Ubah nama dan foto yang tampil di aplikasi.':
+      'Change the name and photo shown in the app.',
+
+  // Dukungan & Tentang
+  'Ringkasan': 'Summary',
+  'Akun dan sinkronisasi': 'Account and sync',
+  'Data yang disimpan di perangkat': 'Data stored on device',
+  'Data yang dikirim ke internet': 'Data sent over the internet',
+  'Lokasi dan Kota': 'Location and City',
+  'Yang tidak kami lakukan': "What we don't do",
+  'Menghapus data': 'Deleting data',
+  'Perubahan kebijakan': 'Policy changes',
+  'Apa isi aplikasi ini': "What's in this app",
+  'Sumber data': 'Data sources',
+  'Kredit ikon': 'Icon credits',
+
+  // Doa & Kajian
+  'Doa Harian': 'Daily Prayers',
+  'Doa Online': 'Online Prayers',
+  'KAJIAN': 'LECTURE',
+  'Terbaru dari YouTube': 'Latest from YouTube',
+  'Otomatis mengikuti unggahan terbaru para ustad':
+      'Automatically follows the latest uploads',
+};

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penghapusan Akun — Istiqamah</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; padding: 24px; font: 16px/1.6 system-ui, -apple-system, sans-serif;
+      max-width: 720px; margin-inline: auto; color: #202124;
+    }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+    a { color: #0b57d0; }
+    .card {
+      border: 1px solid #dadce0; border-radius: 12px; padding: 16px 20px;
+      margin: 16px 0;
+    }
+    code { background: #f1f3f4; padding: 2px 5px; border-radius: 4px; }
+    .muted { color: #5f6368; font-size: 0.9rem; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e8eaed; }
+      .card { border-color: #3c4043; }
+      code { background: #303134; }
+      .muted { color: #9aa0a6; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Penghapusan Akun Istiqamah</h1>
+  <p class="muted">app.istiqamah.app · Versi 1.1.0</p>
+
+  <p>
+    Halaman ini melayani permintaan penghapusan akun dan data terkait bagi
+    pengguna yang sudah tidak dapat membuka aplikasi. Anda tidak perlu
+    menginstal ulang aplikasi untuk mengajukan permintaan.
+  </p>
+
+  <div class="card">
+    <h2>Cara tercepat (di dalam aplikasi)</h2>
+    <p>
+      Buka <strong>Pengaturan → Akun → Hapus Akun</strong>. Tombol itu langsung
+      menghapus akun Firebase beserta data check-in, bintang, dan data
+      tersinkron lainnya.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Mengajukan lewat web</h2>
+    <p>
+      Kirim surel ke <a href="mailto:appistiqamah@gmail.com">appistiqamah@gmail.com</a>
+      dengan subjek <strong>Penghapusan Akun Istiqamah</strong>. Gunakan tautan
+      di bawah agar subjek dan isi pesan sudah terisi otomatis.
+    </p>
+    <p>
+      <a href="mailto:appistiqamah@gmail.com?subject=Penghapusan%20Akun%20Istiqamah&body=Saya%20meminta%20akun%20dan%20seluruh%20data%20terkait%20dihapus.%0D%0A%0D%0AEmail%20akun%3A%20%0D%0AAlasan%20(opsional)%3A%20">Buka aplikasi email untuk mengajukan penghapusan</a>
+    </p>
+    <p class="muted">
+      Cantumkan alamat surel yang dipakai untuk masuk. Kami akan memproses
+      permintaan dan mengonfirmasi penghapusan lewat surel.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Data apa yang dihapus</h2>
+    <ul>
+      <li>Akun Firebase Authentication (surel, nama, dan kata sandi).</li>
+      <li>Dokumen <code>users/{uid}</code> beserta subkoleksinya, termasuk
+          tanggal check-in dan jumlah bintang.</li>
+      <li>Foto profil di Firebase Storage bila Anda pernah mengunggahnya.</li>
+    </ul>
+    <p>
+      Data yang hanya tersimpan di perangkat (bookmark, riwayat, pengaturan,
+      dan unduhan) ikut terhapus bila Anda menghapus data aplikasi di Setelan
+      Android.
+    </p>
+  </div>
+
+  <p>
+    Kebijakan privasi lengkap: <a href="../privacy-policy.html">baca di sini</a>.
+  </p>
+</body>
+</html>

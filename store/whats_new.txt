@@ -1,0 +1,8 @@
+Versi 1.1.0
+
+• Check-in harian dan bintang kini tersimpan per akun Firebase — tanpa login, bintang 0 dan check-in tidak tersedia.
+• Kalender Hijriah menampilkan keterangan tanggal, peristiwa Hijriah, dan penanda check-in di setiap tanggal.
+• Widget baru "Ibadah Hari Ini": ringkasan shalat, Al-Qur'an, dzikir, dan murottal di layar utama.
+• Tampilan kartu dan ikon diperbarui agar lebih modern, dengan tema gelap sebagai tema utama.
+• Ukuran aplikasi diperkecil lewat build release terpisah per arsitektur.
+• Perbaikan izin, kebijakan privasi, dan penghapusan akun sesuai ketentuan Play Store.
