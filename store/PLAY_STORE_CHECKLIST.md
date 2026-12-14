@@ -16,7 +16,7 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Target SDK | **Siap: 36** (compileSdk & targetSdk sudah dinaikkan) |
 | Format unggahan | **Perlu AAB**, bukan APK |
 | ID AdMob produksi | **BLOKIR: masih ID uji** |
-| Aturan Firestore | Siap di-deploy: `firestore.rules` — **belum dipublikasikan** (Storage dihapus, tetap Spark) |
+| Aturan Firestore | **Terbit** (14 Des 2026); akses tanpa auth ditolak 403. Storage dihapus, tetap Spark |
 | Penghapusan akun via web | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/hapus-akun/` |
 | Dukungan 16 KB page size | Siap: `store/16kb_check.md`, 0 library arm64 bermasalah |
 
