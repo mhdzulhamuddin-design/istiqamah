@@ -181,6 +181,7 @@ URL-nya sama.
 |---|---|---|
 | Tab Actions tidak ada / workflow tidak muncul | File `.github/workflows/deploy-pages.yml` belum ter-push | Pastikan file ada di repo (bukan di `.gitignore`), lalu push ulang |
 | Job gagal: `Resource not accessible by integration` | Izin workflow kurang | Settings → Actions → General → Workflow permissions → pilih **Read and write permissions**, centang **Allow GitHub Actions to create and approve pull requests**, simpan, jalankan ulang |
+| `Get Pages site failed ... Not Found` di langkah **Configure Pages** | Pages belum diaktifkan | Workflow sudah memakai `enablement: true` agar aktif otomatis; pastikan juga Settings → Pages → Source = GitHub Actions |
 | 404 setelah deploy | Source Pages bukan GitHub Actions, atau URL salah | Settings → Pages → Source = GitHub Actions; cek nama repo di URL (huruf besar/kecil) |
 |branch `master`, bukan `main` | Git lokal memakai nama lama | `git branch -M main` lalu `git push -u origin main` |
 | Push ditolak `non-fast-forward` | Repo sudah punya commit | `git pull origin main --allow-unrelated-histories` lalu push lagi |
