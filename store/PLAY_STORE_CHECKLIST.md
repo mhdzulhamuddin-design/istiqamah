@@ -16,7 +16,7 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Target SDK | **Siap: 36** (compileSdk & targetSdk sudah dinaikkan) |
 | Format unggahan | **Perlu AAB**, bukan APK |
 | ID AdMob produksi | **BLOKIR: masih ID uji** |
-| Aturan Firestore/Storage | Siap di-deploy: `firestore.rules`, `storage.rules`, `firebase.json` — **belum dipublikasikan** |
+| Aturan Firestore | Siap di-deploy: `firestore.rules` — **belum dipublikasikan** (Storage dihapus, tetap Spark) |
 | Penghapusan akun via web | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/hapus-akun/` |
 | Dukungan 16 KB page size | Siap: `store/16kb_check.md`, 0 library arm64 bermasalah |
 
@@ -37,10 +37,12 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
    ```powershell
    flutter build appbundle --release --no-pub -PadmobAppId=ca-app-pub-XXXX~YYYY
    ```
-4. **Publikasikan aturan keamanan.** Berkas siap: `firestore.rules`,
-   `storage.rules`, dan `firebase.json`. Deploy dengan
-   `firebase deploy --only firestore:rules,storage` atau salin manual ke
-   Firebase Console. Mode test kedaluwarsa dan membuka seluruh data pengguna.
+4. **Publikasikan aturan Firestore.** Berkas siap: `firestore.rules`. Deploy
+   dengan `firebase deploy --only firestore:rules --project appistiqamah-5798f`
+   atau salin manual di Firebase Console → Firestore → Rules → Publish.
+   Firebase Storage tidak dipakai (foto profil lokal), jadi Project tetap bisa
+   memakai paket Spark. Mode test Firestore kedaluwarsa dan membuka seluruh
+   data pengguna.
 5. **Verifikasi 16 KB page size — sudah dilakukan.** Jalankan
    `python tool/check_16kb.py`. Keempat `.so` arm64 memiliki `p_align >= 0x4000`
    dan kongruen; rincian di `store/16kb_check.md`. Tetap uji di internal track.

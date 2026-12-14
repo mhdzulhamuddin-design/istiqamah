@@ -105,7 +105,7 @@ td { color: var(--teks-lembut); }
 <main>
 <h1>Kebijakan Privasi - Istiqamah</h1>
 <p>Tanggal berlaku: 14 Desember 2026 Versi: 2.4</p>
-<p>Perubahan dari versi 2.3: fitur Masjid Terdekat dan izin GPS sudah dihapus; sinkronisasi cloud sekarang hanya untuk tanggal check-in dan jumlah bintang; foto profil hanya diunggah bila pengguna memilihnya; tautan penghapusan akun berbasis web sudah tersedia.</p>
+<p>Perubahan dari versi 2.3: fitur Masjid Terdekat dan izin GPS sudah dihapus; sinkronisasi cloud sekarang hanya untuk tanggal check-in dan jumlah bintang; foto profil yang dipilih pengguna hanya tersimpan lokal; tautan penghapusan akun berbasis web sudah tersedia.</p>
 <hr>
 <h2>1. Ringkasan</h2>
 <p>Istiqamah adalah aplikasi ibadah. <strong>Aplikasi tetap berfungsi penuh tanpa akun dan tanpa internet</strong> untuk membaca Al-Qur'an, jadwal shalat, doa, dzikir, panduan shalat, tasbih, dan kalender Hijriah.</p>
@@ -126,22 +126,24 @@ td { color: var(--teks-lembut); }
 <h2>3. Data yang dikirim ke server bila Anda masuk</h2>
 <p>Sinkronisasi hanya berjalan kalau Anda sudah masuk. Tanpa akun, tidak ada data di atas yang keluar dari perangkat.</p>
 <h3>3.1 Data akun</h3>
-<div class="tabel-bungkus"><table><tr><th>Data</th><th>Sumber</th><th>Untuk apa</th></tr><tr><td>Alamat surel</td><td>Anda, atau akun Google yang Anda pilih</td><td>Mengenali akun dan reset kata sandi</td></tr><tr><td>Nama profil</td><td><code>displayName</code> akun Google, bila ada</td><td>Menyapa Anda di beranda</td></tr><tr><td>ID pengguna (UID)</td><td>Dibuat otomatis oleh Firebase</td><td>Memisahkan data antar pengguna</td></tr><tr><td>Foto profil</td><td>Hanya bila Anda memilih mengunggahnya</td><td>Menampilkan foto di akun Anda</td></tr></table></div>
+<div class="tabel-bungkus"><table><tr><th>Data</th><th>Sumber</th><th>Untuk apa</th></tr><tr><td>Alamat surel</td><td>Anda, atau akun Google yang Anda pilih</td><td>Mengenali akun dan reset kata sandi</td></tr><tr><td>Nama profil</td><td><code>displayName</code> akun Google, bila ada</td><td>Menyapa Anda di beranda</td></tr><tr><td>ID pengguna (UID)</td><td>Dibuat otomatis oleh Firebase</td><td>Memisahkan data antar pengguna</td></tr><tr><td>Foto dari akun Google</td><td>Bila Anda masuk dengan Google</td><td>Menampilkan avatar; tidak diunggah ke server kami</td></tr></table></div>
 <p>Kata sandi tidak disimpan dalam bentuk yang bisa dibaca. Bila nama profil kosong, aplikasi memakai bagian alamat surel sebelum tanda <code>@</code>.</p>
 <h3>3.2 Data aktivitas</h3>
 <p>Yang dikirim ke server <strong>hanya</strong>:</p>
 <div class="tabel-bungkus"><table><tr><th>Data</th><th>Isi per entri</th></tr><tr><td>Check-in</td><td>Tanggal <code>yyyy-MM-dd</code> di <code>users/{UID}/check_in/</code></td></tr><tr><td>Bintang</td><td>Jumlah bintang pada dokumen <code>users/{UID}</code></td></tr></table></div>
 <p>Bookmark, posisi baca, riwayat bacaan, riwayat shalat, target harian, kota, setelan, doa, dan Al-Qur'an terunduh <strong>tidak</strong> disinkronkan.</p>
 <h3>3.3 Foto profil</h3>
-<p>Foto dibaca dari galeri atau kamera <strong>hanya saat Anda memilih</strong> mengganti foto profil. Berkas diunggah ke Firebase Storage pada <code>profile_photos/{UID}.jpg</code> dan alamatnya disimpan sebagai <code>photoURL</code> di akun Anda. Foto bisa dihapus kapan saja dari pengaturan profil.</p>
+<p>Foto yang Anda pilih dari galeri atau kamera <strong>hanya disimpan di perangkat</strong> (direktori dokumen aplikasi). Aplikasi tidak mengunggahnya ke Firebase Storage dan tidak mengubah <code>photoURL</code> akun. Avatar dari akun Google, bila tersedia, hanya ditampilkan. Foto lokal bisa dihapus kapan saja dari pengaturan profil dan ikut terhapus saat akun dihapus maupun saat data aplikasi dihapus.</p>
 <hr>
 <h2>4. Data yang TIDAK dikumpulkan</h2>
 <p>Aplikasi tidak mengumpulkan:</p>
 <ul><li>lokasi presisi / GPS, riwayat perjalanan, atau koordinat dari perangkat;</li><li>kontak, pesan, riwayat panggilan, berkas, atau catatan pribadi;</li><li>mikrofon atau rekaman audio;</li><li>analitik penggunaan dan pelaporan galat;</li><li>informasi keuangan, kesehatan, ras, politik, atau orientasi.</li></ul>
+<p>Foto yang Anda pilih untuk profil juga tidak dikirim ke server; berkasnya hanya ada di perangkat.</p>
 <p>Pengecualian untuk iklan: Google AdMob dapat mengumpulkan ID iklan dan identitas perangkat sesuai kebijakan Google. Pengguna dapat mematikan iklan personalisasi di setelan Android.</p>
 <hr>
 <h2>5. Pihak ketiga</h2>
-<div class="tabel-bungkus"><table><tr><th>Layanan</th><th>Data yang dikirim</th><th>Tujuan</th></tr><tr><td>Firebase Authentication</td><td>Surel, nama, UID</td><td>Akun dan masuk</td></tr><tr><td>Cloud Firestore</td><td>Tanggal check-in, jumlah bintang</td><td>Data akun antar perangkat</td></tr><tr><td>Firebase Storage</td><td>Foto profil, hanya bila diunggah</td><td>Foto profil</td></tr><tr><td>Google Sign-In</td><td>Surel dan nama saat Anda memilih masuk dengan Google</td><td>Akun</td></tr><tr><td>Aladhan API</td><td>Koordinat kota yang dipilih</td><td>Jadwal shalat</td></tr><tr><td>Islamic Network CDN</td><td>Permintaan berkas audio</td><td>Murottal</td></tr><tr><td>MyQuran API</td><td>Permintaan daftar doa</td><td>Doa online</td></tr><tr><td>YouTube / <code>i.ytimg.com</code></td><td>Permintaan video dan thumbnail</td><td>Kajian</td></tr><tr><td>Google AdMob</td><td>ID iklan, tipe perangkat, versi OS</td><td>Iklan</td></tr></table></div>
+<div class="tabel-bungkus"><table><tr><th>Layanan</th><th>Data yang dikirim</th><th>Tujuan</th></tr><tr><td>Firebase Authentication</td><td>Surel, nama, UID</td><td>Akun dan masuk</td></tr><tr><td>Cloud Firestore</td><td>Tanggal check-in, jumlah bintang</td><td>Data akun antar perangkat</td></tr></table></div>
+<div class="tabel-bungkus"><table><tr><th>Google Sign-In</th><th>Surel dan nama saat Anda memilih masuk dengan Google</th><th>Akun</th></tr><tr><td>Aladhan API</td><td>Koordinat kota yang dipilih</td><td>Jadwal shalat</td></tr><tr><td>Islamic Network CDN</td><td>Permintaan berkas audio</td><td>Murottal</td></tr><tr><td>MyQuran API</td><td>Permintaan daftar doa</td><td>Doa online</td></tr><tr><td>YouTube / <code>i.ytimg.com</code></td><td>Permintaan video dan thumbnail</td><td>Kajian</td></tr><tr><td>Google AdMob</td><td>ID iklan, tipe perangkat, versi OS</td><td>Iklan</td></tr></table></div>
 <p>Seluruh lalu lintas memakai koneksi terenkripsi (HTTPS). Aturan Firestore membatasi akses hanya pada folder UID milik sendiri.</p>
 <hr>
 <h2>6. Menghapus data dan akun</h2>
@@ -149,7 +151,7 @@ td { color: var(--teks-lembut); }
 <p>Buka <strong>Pengaturan -&gt; Akun -&gt; Hapus Akun</strong>. Tindakan ini menghapus:</p>
 <ul><li>akun Firebase Anda;</li><li>dokumen <code>users/{UID}</code> beserta subkoleksinya, termasuk <code>bookmarks</code>,</li></ul>
 <p><code>progress</code>, <code>history</code>, <code>prayerLogs</code>, dan <code>check_in</code>;</p>
-<ul><li>foto profil di Firebase Storage bila ada.</li></ul>
+<ul><li>foto profil lokal yang Anda pilih (berkas di perangkat).</li></ul>
 <p>Penghapusan tidak bisa dibatalkan.</p>
 <h3>Lewat web</h3>
 <p>Permintaan penghapusan juga bisa diajukan tanpa aplikasi terpasang melalui halaman <strong>Penghapusan Akun</strong> di situs resmi aplikasi. Kirim alamat surel akun ke <code>appistiqamah@gmail.com</code> bila memerlukan bantuan.</p>
@@ -160,7 +162,7 @@ td { color: var(--teks-lembut); }
 <p>Anda dapat membuat berkas cadangan sendiri lewat <strong>Pengaturan -&gt; Cadangan Data</strong>. Berkas disimpan di perangkat dan Anda yang menentukan tempat penyimpannya. Android juga dapat menyalin data aplikasi bila Pencadangan Google aktif; pengaturan itu dikendalikan sistem, bukan aplikasi.</p>
 <hr>
 <h2>8. Izin yang diminta</h2>
-<div class="tabel-bungkus"><table><tr><th>Izin</th><th>Alasan</th></tr><tr><td>Notifikasi</td><td>Waktu shalat, adzan, dan pengingat</td></tr><tr><td>Layar penuh</td><td>Menampilkan adzan saat perangkat terkunci</td></tr><tr><td>Alarm tepat waktu</td><td>Notifikasi shalat tepat waktu; ada fallback bila ditolak</td></tr><tr><td>Layanan latar belakang media</td><td>Murottal tetap berbunyi saat aplikasi ditutup</td></tr><tr><td>Bangun setelah reboot</td><td>Memulihkan jadwal notifikasi</td></tr><tr><td>Getaran</td><td>Isyarat saat adzan</td></tr><tr><td>Internet</td><td>Jadwal shalat, doa, murottal, kajian, akun, dan iklan</td></tr><tr><td>Kamera</td><td>Opsional, hanya untuk foto profil</td></tr></table></div>
+<div class="tabel-bungkus"><table><tr><th>Izin</th><th>Alasan</th></tr><tr><td>Notifikasi</td><td>Waktu shalat, adzan, dan pengingat</td></tr><tr><td>Layar penuh</td><td>Menampilkan adzan saat perangkat terkunci</td></tr><tr><td>Alarm tepat waktu</td><td>Notifikasi shalat tepat waktu; ada fallback bila ditolak</td></tr><tr><td>Layanan latar belakang media</td><td>Murottal tetap berbunyi saat aplikasi ditutup</td></tr><tr><td>Bangun setelah reboot</td><td>Memulihkan jadwal notifikasi</td></tr><tr><td>Getaran</td><td>Isyarat saat adzan</td></tr><tr><td>Internet</td><td>Jadwal shalat, doa, murottal, kajian, akun, dan iklan</td></tr><tr><td>Kamera</td><td>Opsional, hanya untuk foto profil yang tersimpan lokal</td></tr></table></div>
 <p>Aplikasi <strong>tidak</strong> meminta izin lokasi, mikrofon, atau kontak.</p>
 <hr>
 <h2>9. Anak</h2>
@@ -173,7 +175,7 @@ td { color: var(--teks-lembut); }
 <p>Pertanyaan mengenai kebijakan privasi: <strong>appistiqamah@gmail.com</strong>.</p>
 <hr>
 <h2>Lampiran - bukti teknis</h2>
-<div class="tabel-bungkus"><table><tr><th>Klaim</th><th>Lokasi kode</th></tr><tr><td>Tidak ada GPS / izin lokasi</td><td><code>AndroidManifest.xml</code> tidak memuat <code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code></td></tr><tr><td>Data server hanya check-in dan bintang</td><td><code>CheckInService</code>, <code>StarService</code></td></tr><tr><td>Foto profil opsional</td><td><code>FotoProfilService</code>, <code>profile_photos/{uid}.jpg</code></td></tr><tr><td>Izin dan kebijakan ini</td><td><code>store/data_safety_answers.md</code>, <code>store/justifikasi_izin.md</code></td></tr><tr><td>Halaman web publik</td><td><code>store/web/privacy/</code>, <code>store/web/hapus-akun/</code></td></tr></table></div>
+<div class="tabel-bungkus"><table><tr><th>Klaim</th><th>Lokasi kode</th></tr><tr><td>Tidak ada GPS / izin lokasi</td><td><code>AndroidManifest.xml</code> tidak memuat <code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code></td></tr><tr><td>Data server hanya check-in dan bintang</td><td><code>CheckInService</code>, <code>StarService</code></td></tr><tr><td>Foto profil hanya lokal</td><td><code>FotoProfilService</code>, direktori dokumen aplikasi</td></tr><tr><td>Izin dan kebijakan ini</td><td><code>store/data_safety_answers.md</code>, <code>store/justifikasi_izin.md</code></td></tr><tr><td>Halaman web publik</td><td><code>store/web/privacy/</code>, <code>store/web/hapus-akun/</code></td></tr></table></div>
 <p>Berkas ini dibuat dari dokumen markdown di proyek. Jalankan <code>powershell -File tool\md_ke_html.ps1</code> untuk memperbaruinya. Hak cipta 2026.</p>
 <div class="kaki">
   <p>Berkas ini dibuat dari dokumen markdown di proyek, bukan disalin manual.

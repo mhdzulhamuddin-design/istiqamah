@@ -77,7 +77,8 @@ dihentikan pengguna. Tidak ada layanan latar belakang diam-diam.
 opsional; pengguna juga bisa memilih dari galeri atau tidak mengganti foto
 sama sekali. `uses-feature android.hardware.camera` ditandai
 `android:required="false"`, sehingga perangkat tanpa kamera tetap bisa
-memasang aplikasi. Foto hanya diunggah bila pengguna menyimpan perubahan.
+memasang aplikasi. Foto yang diambil hanya disimpan lokal di perangkat, tidak
+diunggah ke server.
 
 ## 9. INTERNET
 **Alasan:** dibutuhkan untuk jadwal shalat (Aladhan), doa online, audio

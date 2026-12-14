@@ -20,7 +20,7 @@ bookmark/riwayat. Semua klaim di bawah berasal dari audit kode saat ini.
 | Personal info — Email address | YA | Wajib, dikumpulkan | Manajemen akun, fitur aplikasi | Tidak |
 | Personal info — Name | YA | Opsional, dikumpulkan | Fitur aplikasi (sapaan di Beranda) | Tidak |
 | Personal info — User ID | YA | Wajib, dikumpulkan | Manajemen akun, fitur aplikasi | Tidak |
-| Photos & video — Photos | YA | Opsional, dikumpulkan | Manajemen akun (foto profil) | Tidak |
+| Photos & video — Photos | TIDAK | Foto profil yang dipilih hanya tersimpan lokal, tidak dikirim | - | - |
 | Location — Approximate location | YA | Opsional, dikumpulkan | Fitur aplikasi (jadwal shalat) | Ya |
 | App activity — In-app interactions | YA | Opsional, dikumpulkan | Fitur aplikasi | Tidak |
 | Device or other IDs — Advertising ID / Device ID | YA | Dikumpulkan (oleh Google) | Iklan | Tidak |
@@ -35,14 +35,14 @@ Diambil dari `displayName` akun Google bila tersedia. Boleh kosong; aplikasi
 lalu memakai bagian sebelum `@` dari alamat surel.
 
 ### User ID
-UID Firebase dipakai sebagai kunci pemisah data di Firestore dan Storage.
+UID Firebase dipakai sebagai kunci pemisah data di Firestore.
 
 ### Photos
-Hanya dibaca bila pengguna memilih **Edit Profil → Ganti Foto** dari galeri
-atau kamera. Gambar diunggah ke `profile_photos/{uid}.jpg` di Firebase Storage
-dan alamatnya disimpan sebagai `photoURL` di profil Auth. Bila tidak pernah
-mengunggah, tidak ada foto yang dikirim. Kamera bersifat opsional
-(`android:required="false"`).
+Foto yang dipilih lewat **Edit Profil → Ganti Foto** hanya disalin ke direktori
+dokumen aplikasi dan dibaca dari perangkat. Aplikasi tidak mengunggahnya, tidak
+menyimpan URL-nya di profil, dan tidak memakai Firebase Storage. Avatar dari
+akun Google bila tersedia hanya ditampilkan, bukan dikumpulkan. Kamera bersifat
+opsional (`android:required="false"`).
 
 ### Approximate location
 Aplikasi **tidak memakai GPS** dan tidak meminta izin lokasi. Pengguna memilih
@@ -66,8 +66,9 @@ serta membatasi frekuensi iklan. Pengumpulannya dilakukan Google; pengguna
 dapat mematikan personalisasi iklan di Setelan Android. Tujuan: **Iklan**.
 
 ## Tidak dicentang
-Alamat/telepon, kontak, pesan, foto/video selain foto profil yang diunggah
-sendiri, audio, berkas/dokumen, riwayat pencarian (pencarian Al-Qur'an lokal),
+Alamat/telepon, kontak, pesan, foto/video (foto profil yang dipilih hanya
+lokal, tidak dikirim), audio, berkas/dokumen, riwayat pencarian (pencarian
+Al-Qur'an lokal),
 aplikasi terpasang, riwayat web, log galat/diagnostik, ras/etnis, politik,
 orientasi seksual, kepercayaan agama (aplikasi hanya menampilkan naskah yang
 sudah ada), informasi keuangan, kesehatan, dan **lokasi presisi**.
@@ -78,7 +79,7 @@ sudah ada), informasi keuangan, kesehatan, dan **lokasi presisi**.
 |---|---|---|
 | Firebase Authentication | Surel, nama, UID | Personal info |
 | Cloud Firestore | Tanggal check-in, jumlah bintang | App activity |
-| Firebase Storage | Foto profil (opsional) | Photos |
+
 | Google Sign-In | Surel, nama | Personal info |
 | Aladhan API | Koordinat kota pilihan | Approximate location |
 | Google Mobile Ads | ID iklan, tipe perangkat, versi OS | Device/other IDs |
@@ -89,7 +90,8 @@ sudah ada), informasi keuangan, kesehatan, dan **lokasi presisi**.
 ## Penghapusan akun dan data
 1. **Dalam aplikasi:** Pengaturan → Akun → Hapus Akun. Menghapus akun Firebase,
    dokumen `users/{uid}` beserta subkoleksinya (`bookmarks`, `progress`,
-   `history`, `prayerLogs`, `check_in`), dan foto profil di Storage.
+   `history`, `prayerLogs`, `check_in`). Foto profil lokal ikut terhapus dari
+   perangkat.
 2. **Lewat web:** `https://<DOMAIN>/hapus-akun` — bisa dipakai tanpa aplikasi
    terpasang. URL ini dimasukkan ke kolom *Data deletion* di Play Console.
 
@@ -100,7 +102,7 @@ Terenkripsi saat transit?             YA
 Bisa minta penghapusan?               YA (in-app + web)
 Berisi iklan?                         YA
 Email / Name / User ID                CENTANG
-Photos (opsional)                     CENTANG
+Photos                                TIDAK (foto hanya lokal)
 Approximate location                  CENTANG (diproses sementara)
 Precise location                      TIDAK
 App activity                          CENTANG

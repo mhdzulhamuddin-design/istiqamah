@@ -1,20 +1,15 @@
 import 'dart:io';
 
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Foto profil disimpan di dua tempat:
+/// Foto profil yang dipilih pengguna disimpan **hanya di perangkat**.
 ///
-///  * lokal (direktori dokumen + SharedPreferences) supaya langsung tampil dan
-///    tetap bisa dipakai offline;
-///  * Firebase Storage + `photoURL` di profil Auth supaya tersinkron ke HP lain.
-///
-/// Kalau Storage gagal (offline/aturan belum dipasang), foto lokal tetap
-/// dipakai dan kegagalannya hanya dicatat di log — aplikasi tetap offline-first.
+/// Tidak ada unggahan ke Firebase Storage: proyek memakai paket Spark yang
+/// tidak menyediakan Storage, dan data foto tidak perlu keluar dari perangkat
+/// untuk membaca Al-Qur'an atau mencatat ibadah.
 class FotoProfilService {
   FotoProfilService._();
 
@@ -27,24 +22,6 @@ class FotoProfilService {
   static final Map<String, String?> _cache = <String, String?>{};
 
   static String _kunci(String uid) => 'foto_profil_$uid';
-
-  static String _pathStorage(String uid) => 'profile_photos/$uid.jpg';
-
-  static User? get _pengguna {
-    try {
-      return FirebaseAuth.instance.currentUser;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  static FirebaseStorage? get _storage {
-    try {
-      return FirebaseStorage.instance;
-    } catch (_) {
-      return null;
-    }
-  }
 
   /// Path foto yang sudah termuat, atau null kalau belum ada.
   static String? pathUntuk(String uid) => _cache[uid];
@@ -83,8 +60,7 @@ class FotoProfilService {
     }
   }
 
-  /// Salin hasil picker ke lokasi permanen, lalu unggah ke Storage dan simpan
-  /// URL-nya sebagai `photoURL` profil Auth.
+  /// Salin hasil picker ke direktori dokumen aplikasi. Foto tidak diunggah.
   static Future<void> simpan(String uid, String pathSementara) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -95,40 +71,13 @@ class FotoProfilService {
       await prefs.setString(_kunci(uid), tujuan.path);
       _cache[uid] = tujuan.path;
       versi.value++;
-
-      await _unggah(uid, bytes);
     } catch (e) {
-      debugPrint('FotoProfil GAGAL simpan lokal: $e');
+      debugPrint('FotoProfil GAGAL simpan: $e');
       rethrow;
     }
   }
 
-  static Future<void> _unggah(String uid, Uint8List bytes) async {
-    final storage = _storage;
-    if (storage == null) {
-      debugPrint('FotoProfil: Storage belum tersedia, foto tetap lokal.');
-      return;
-    }
-    try {
-      final referensi = storage.ref().child(_pathStorage(uid));
-      await referensi.putData(
-        bytes,
-        SettableMetadata(contentType: 'image/jpeg'),
-      );
-      final url = await referensi.getDownloadURL();
-      final pengguna = _pengguna;
-      if (pengguna != null) {
-        await pengguna.updatePhotoURL(url);
-        await pengguna.reload();
-      }
-      debugPrint('FotoProfil: berhasil tersinkron ke Storage.');
-    } catch (e) {
-      // Offline / aturan Storage belum diizinkan. Foto lokal tetap dipakai.
-      debugPrint('FotoProfil GAGAL sinkron Storage: $e');
-    }
-  }
-
-  /// Hapus foto profil pengguna ini, lokal maupun di cloud.
+  /// Hapus foto lokal pengguna ini.
   static Future<void> hapus(String uid) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -141,18 +90,7 @@ class FotoProfilService {
       _cache[uid] = null;
       versi.value++;
     } catch (e) {
-      debugPrint('FotoProfil GAGAL hapus lokal: $e');
-    }
-
-    try {
-      await _storage?.ref().child(_pathStorage(uid)).delete();
-      final pengguna = _pengguna;
-      if (pengguna != null) {
-        await pengguna.updatePhotoURL(null);
-        await pengguna.reload();
-      }
-    } catch (e) {
-      debugPrint('FotoProfil GAGAL hapus di Storage: $e');
+      debugPrint('FotoProfil GAGAL hapus: $e');
     }
   }
 }

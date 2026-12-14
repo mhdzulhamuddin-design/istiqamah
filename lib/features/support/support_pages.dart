@@ -352,7 +352,7 @@ class PrivacyPolicyPage extends StatelessWidget {
           bullets: const [
             'Alamat surel, untuk mengenali akun dan mengirim tautan reset sandi',
             'Nama profil dari akun Google, hanya untuk menyapa Anda di beranda',
-            'Foto profil, hanya bila Anda memilih mengunggahnya',
+            'Foto dari akun Google, hanya ditampilkan bila tersedia',
             'Tanggal check-in dan jumlah bintang (tersimpan di akun Firebase)',
           ],
         ),
@@ -370,6 +370,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             'Kota yang dipilih untuk jadwal shalat dan kiblat',
             'Pengaturan tampilan, ukuran font, dan tema',
             'Daftar doa dan data Al-Qur' 'an yang terunduh',
+            'Foto profil yang Anda pilih dari galeri atau kamera (hanya lokal)',
           ],
         ),
         const SizedBox(height: 12),
@@ -384,7 +385,6 @@ class PrivacyPolicyPage extends StatelessWidget {
             'Daftar doa online dari sumber publik',
             'Berkas audio murottal saat diputar atau diunduh',
             'Video kajian dari layanan pihak ketiga saat Anda memutarnya',
-            'Foto profil ke Firebase Storage, hanya bila Anda mengunggahnya',
             'Check-in dan bintang ke Firebase, hanya bila Anda masuk',
             'Permintaan iklan dari Google AdMob',
           ],
@@ -414,10 +414,11 @@ class PrivacyPolicyPage extends StatelessWidget {
                 'Anda memilih masuk. Kami tidak menggunakan analitik pihak '
                 'ketiga. Iklan yang tampil di aplikasi ini berasal dari Google '
                 'AdMob dan diatur oleh Google, bukan oleh kami.',
-            'Kami hanya membaca foto profil bila Anda memilih mengunggahnya. '
-                'Foto itu disimpan di Firebase Storage dan terlihat oleh akun '
-                'Anda sendiri. Aplikasi tidak meminta izin lokasi, tidak '
-                'merekam audio, dan tidak membaca kontak.',
+            'Foto yang Anda pilih lewat Edit Profil hanya disimpan di perangkat '
+                'dan tidak diunggah. Foto dari akun Google bila tersedia hanya '
+                'ditampilkan, bukan disimpan di server kami. Aplikasi tidak '
+                'meminta izin lokasi, tidak merekam audio, dan tidak membaca '
+                'kontak.',
           ],
         ),
         const SizedBox(height: 12),

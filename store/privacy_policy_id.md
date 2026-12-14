@@ -5,7 +5,7 @@ Versi: 2.4
 
 Perubahan dari versi 2.3: fitur Masjid Terdekat dan izin GPS sudah dihapus;
 sinkronisasi cloud sekarang hanya untuk tanggal check-in dan jumlah bintang;
-foto profil hanya diunggah bila pengguna memilihnya; tautan penghapusan akun
+foto profil yang dipilih pengguna hanya tersimpan lokal; tautan penghapusan akun
 berbasis web sudah tersedia.
 
 ---
@@ -68,7 +68,7 @@ di atas yang keluar dari perangkat.
 | Alamat surel | Anda, atau akun Google yang Anda pilih | Mengenali akun dan reset kata sandi |
 | Nama profil | `displayName` akun Google, bila ada | Menyapa Anda di beranda |
 | ID pengguna (UID) | Dibuat otomatis oleh Firebase | Memisahkan data antar pengguna |
-| Foto profil | Hanya bila Anda memilih mengunggahnya | Menampilkan foto di akun Anda |
+| Foto dari akun Google | Bila Anda masuk dengan Google | Menampilkan avatar; tidak diunggah ke server kami |
 
 Kata sandi tidak disimpan dalam bentuk yang bisa dibaca. Bila nama profil
 kosong, aplikasi memakai bagian alamat surel sebelum tanda `@`.
@@ -87,10 +87,11 @@ setelan, doa, dan Al-Qur'an terunduh **tidak** disinkronkan.
 
 ### 3.3 Foto profil
 
-Foto dibaca dari galeri atau kamera **hanya saat Anda memilih** mengganti foto
-profil. Berkas diunggah ke Firebase Storage pada `profile_photos/{UID}.jpg` dan
-alamatnya disimpan sebagai `photoURL` di akun Anda. Foto bisa dihapus kapan saja
-dari pengaturan profil.
+Foto yang Anda pilih dari galeri atau kamera **hanya disimpan di perangkat**
+(direktori dokumen aplikasi). Aplikasi tidak mengunggahnya ke Firebase Storage
+dan tidak mengubah `photoURL` akun. Avatar dari akun Google, bila tersedia,
+hanya ditampilkan. Foto lokal bisa dihapus kapan saja dari pengaturan profil
+dan ikut terhapus saat akun dihapus maupun saat data aplikasi dihapus.
 
 ---
 
@@ -104,6 +105,9 @@ Aplikasi tidak mengumpulkan:
 - analitik penggunaan dan pelaporan galat;
 - informasi keuangan, kesehatan, ras, politik, atau orientasi.
 
+Foto yang Anda pilih untuk profil juga tidak dikirim ke server; berkasnya
+hanya ada di perangkat.
+
 Pengecualian untuk iklan: Google AdMob dapat mengumpulkan ID iklan dan
 identitas perangkat sesuai kebijakan Google. Pengguna dapat mematikan iklan
 personalisasi di setelan Android.
@@ -116,7 +120,7 @@ personalisasi di setelan Android.
 |---|---|---|
 | Firebase Authentication | Surel, nama, UID | Akun dan masuk |
 | Cloud Firestore | Tanggal check-in, jumlah bintang | Data akun antar perangkat |
-| Firebase Storage | Foto profil, hanya bila diunggah | Foto profil |
+
 | Google Sign-In | Surel dan nama saat Anda memilih masuk dengan Google | Akun |
 | Aladhan API | Koordinat kota yang dipilih | Jadwal shalat |
 | Islamic Network CDN | Permintaan berkas audio | Murottal |
@@ -137,7 +141,7 @@ Buka **Pengaturan -> Akun -> Hapus Akun**. Tindakan ini menghapus:
 - akun Firebase Anda;
 - dokumen `users/{UID}` beserta subkoleksinya, termasuk `bookmarks`,
   `progress`, `history`, `prayerLogs`, dan `check_in`;
-- foto profil di Firebase Storage bila ada.
+- foto profil lokal yang Anda pilih (berkas di perangkat).
 
 Penghapusan tidak bisa dibatalkan.
 
@@ -172,7 +176,7 @@ aktif; pengaturan itu dikendalikan sistem, bukan aplikasi.
 | Bangun setelah reboot | Memulihkan jadwal notifikasi |
 | Getaran | Isyarat saat adzan |
 | Internet | Jadwal shalat, doa, murottal, kajian, akun, dan iklan |
-| Kamera | Opsional, hanya untuk foto profil |
+| Kamera | Opsional, hanya untuk foto profil yang tersimpan lokal |
 
 Aplikasi **tidak** meminta izin lokasi, mikrofon, atau kontak.
 
@@ -204,7 +208,7 @@ Pertanyaan mengenai kebijakan privasi: **appistiqamah@gmail.com**.
 |---|---|
 | Tidak ada GPS / izin lokasi | `AndroidManifest.xml` tidak memuat `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` |
 | Data server hanya check-in dan bintang | `CheckInService`, `StarService` |
-| Foto profil opsional | `FotoProfilService`, `profile_photos/{uid}.jpg` |
+| Foto profil hanya lokal | `FotoProfilService`, direktori dokumen aplikasi |
 | Izin dan kebijakan ini | `store/data_safety_answers.md`, `store/justifikasi_izin.md` |
 | Halaman web publik | `store/web/privacy/`, `store/web/hapus-akun/` |
 

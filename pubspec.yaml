@@ -36,7 +36,6 @@ dependencies:
   cloud_firestore: ^5.0.0
   google_sign_in: ^7.1.1
   indonesia_regions: ^1.0.0
-  firebase_storage: ^12.4.10
   home_widget: ^0.9.2+1
 dev_dependencies:
   flutter_test:

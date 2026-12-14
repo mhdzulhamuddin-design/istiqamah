@@ -38,8 +38,8 @@ enum HasilHapus {
 ///     [User.delete] dipanggil, token langsung dicabut dan semua permintaan
 ///     berikutnya ditolak. Kalau urutannya dibalik, data di server tidak akan
 ///     pernah terhapus.
-///  2. **Foto profil dihapus** dari Storage dan perangkat, masih sebelum akun
-///     dicabut karena aturan Storage butuh `request.auth` yang masih aktif.
+///  2. **Foto profil lokal dihapus** dari perangkat. Foto tidak pernah
+///     diunggah, jadi tidak ada bergantung pada aturan Storage.
 ///  3. **Akun Firebase dihapus.** Ini mencabut akun sepenuhnya, bukan cuma sesi
 ///     di perangkat ini.
 ///  4. **Data lokal dihapus.** Dilakukan setelah semuanya berhasil supaya
@@ -187,9 +187,8 @@ class PenghapusanAkun {
       return HasilHapus.gagal;
     }
 
-    // Foto profil harus dihapus SEBELUM akun: aturan Storage mensyaratkan
-    // `request.auth`, jadi setelah `user.delete()` file di cloud tidak bisa
-    // dihapus lagi dan akan menjadi orphan. Foto lokal ikut dibersihkan di sini.
+    // Foto profil lokal ikut dibersihkan di sini. Tidak ada Storage/cloud,
+    // jadi urutan terhadap `user.delete()` tidak lagi berpengaruh.
     try {
       await FotoProfilService.hapus(uid);
     } catch (e, st) {
