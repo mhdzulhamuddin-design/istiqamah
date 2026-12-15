@@ -48,18 +48,6 @@
         <meta-data
             android:name="io.flutter.embedding.android.EnableImpeller"
             android:value="false" />
-        <!-- ID Aplikasi AdMob. WAJIB ada: tanpa ini, AdMob melempar
-             "The Google Mobile Ads SDK was initialized incorrectly" saat
-             pertama kali dimuat.
-
-             Nilainya disuntik dari build.gradle lewat manifestPlaceholder.
-             Default-nya ID UJI Google agar debug tetap menampilkan iklan
-             contoh. Untuk rilis, kirim ID asli lewat:
-               flutter build apk dengan mode release dan -PadmobAppId=ca-app-pub-XXXX~YYYY
-             ID uji di produksi melanggar aturan AdMob. -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${admobAppId}" />
         <activity
             android:name="com.ryanheise.audioservice.AudioServiceActivity"
             android:exported="true"

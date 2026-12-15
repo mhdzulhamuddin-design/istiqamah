@@ -14,11 +14,10 @@ import '../../../app/theme.dart';
 import '../../../core/auth/fitur_terkunci.dart';
 import '../../../core/hijri_date.dart';
 import '../../../core/settings_provider.dart';
+import '../../../shared/widgets/app_bottom_nav.dart';
 import '../../../shared/widgets/modern_card.dart';
 import '../../../shared/widgets/section_title.dart';
 import '../../activity/activity_dashboard_card.dart';
-import '../../ads/banner_iklan.dart';
-import '../../ads/bawah_navigasi_dengan_iklan.dart';
 import '../../home/ornamen_masjid.dart';
 import '../data/prayer_api_config.dart';
 import '../data/prayer_repository.dart';
@@ -336,7 +335,7 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
           backgroundColor: Theme.of(context).colorScheme.surface,
           child: _buildContent(context),
         ),
-        bottomNavigationBar: const BawahNavigasiDenganIklan(currentIndex: 2),
+        bottomNavigationBar: const AppBottomNav(currentIndex: 2),
       ),
     );
   }
@@ -509,8 +508,6 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
               const SizedBox(height: 10),
               _buildDoaCard(context),
               const SizedBox(height: 16),
-              // Iklan di akhir halaman, setelah seluruh konten selesai.
-              const BannerIklan(),
             ],
           ),
         ),
@@ -731,7 +728,6 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
     );
   }
 
-  /// Banner "Mode offline" dengan tanggal data tersimpan + muat ulang.
   Widget _buildOfflineBanner() => Container(
         padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
         decoration: BoxDecoration(

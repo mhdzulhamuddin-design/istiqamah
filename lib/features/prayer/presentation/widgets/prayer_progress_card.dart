@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme.dart';
 import '../../../../shared/widgets/card_header.dart';
 import '../../../../shared/widgets/modern_card.dart';
-import '../../../ads/banner_iklan.dart';
 import '../../models/prayer_log.dart';
 
 /// Kartu "Sholat Hari Ini": daftar 5 sholat + progres + persentase.
@@ -144,7 +143,6 @@ class PrayerProgressCard extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 14),
-          BannerIklan(onDark: onDark),
         ],
       ),
     );

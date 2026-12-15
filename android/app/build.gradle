@@ -19,12 +19,6 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
-// App ID AdMob untuk manifest. Default-nya ID uji resmi Google supaya build
-// debug tetap menampilkan iklan contoh tanpa akun AdMob.
-// Untuk rilis, timpa lewat property Gradle:
-//   flutter build apk --release -PadmobAppId=ca-app-pub-XXXX~YYYY
-def admobAppId = project.findProperty('admobAppId') ?: 'ca-app-pub-3940256099942544~3347511713'
-
 // `--split-per-abi` dari Flutter mengirim property ini. Split dipakai hanya
 // saat diminta supaya build harian tetap menghasilkan satu APK.
 def splitPerAbi = project.findProperty('split-per-abi') == 'true'
@@ -56,12 +50,7 @@ android {
         minSdk = 23
         targetSdk = 36
 
-        // Pakai += supaya placeholder applicationName dari Flutter tidak
-        // ikut tertimpa. Assign dengan = menghapusnya dan membuat manifest
-        // gagal di-build dengan pesan "no value for <applicationName>".
-        manifestPlaceholders += [admobAppId: admobAppId]
-
-        // Sumber kebenaran versi ada di pubspec.yaml (`version: 1.1.0+2`).
+        // Sumber kebenaran versi ada di pubspec.yaml (`version: 1.1.0+3`).
         // Flutter Gradle Plugin menerjemahkannya jadi versionCode/versionName,
         // jadi cukup naikkan angka di pubspec saat rilis berikutnya.
         versionCode = flutter.versionCode

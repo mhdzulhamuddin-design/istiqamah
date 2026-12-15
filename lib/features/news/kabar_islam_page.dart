@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/theme.dart';
 import '../../shared/widgets/app_header.dart';
 import '../../shared/widgets/modern_card.dart';
-import '../ads/banner_iklan.dart';
 import 'news_image.dart';
 import 'kabar_islam_service.dart';
 
@@ -111,7 +110,6 @@ class _KabarIslamPageState extends State<KabarIslamPage> {
             const SizedBox(height: 10),
           ],
           const SizedBox(height: 12),
-          const BannerIklan(),
         ],
       ),
     );

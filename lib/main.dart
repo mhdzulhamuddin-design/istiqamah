@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'app/app.dart';
 import 'core/quran_data.dart';
 import 'core/settings_provider.dart';
@@ -18,9 +17,6 @@ import 'features/prayer/services/prayer_notification_service.dart';
 import 'features/activity/activity_service.dart';
 import 'features/activity/check_in_service.dart';
 import 'features/activity/star_service.dart';
-import 'features/ads/konfigurasi_iklan.dart';
-import 'features/ads/layanan_app_open.dart';
-import 'features/ads/layanan_interstisial.dart';
 import 'features/notifications/pemberitahuan_service.dart';
 import 'features/widget/widget_shalat_service.dart';
 import 'features/widget/widget_ibadah_service.dart';
@@ -35,30 +31,6 @@ Future<void> _muatDataAkun() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // SDK Iklan AdMob diinisialisasi di sini, sebelum runApp.
-  //
-  // WAJIB dipanggil sekali sebelum AdWidget dipasang. Kalau tidak, plugin
-  // melempar "The Google Mobile Ads SDK was initialized incorrectly" dan
-  // setiap permintaan iklan gagal tanpa penjelasan.
-  //
-  // Kegagalan sengaja tidak memblokir aplikasi: iklan adalah pelengkap, dan
-  // perangkat tanpa Google Play Services (mis. emulator tanpa GApps) selalu
-  // gagal memuat iklan. Itu bukan alasan aplikasi berhenti bekerja.
-  if (!KonfigurasiIklan.diaktifkan) {
-    // PengaturAppOpen tidak dipasang saat debug, jadi tidak ada yang menandai
-    // fase iklan selesai. Tanpa ini splash menunggu selamanya dan aplikasi
-    // terlihat seperti tidak bisa dibuka.
-    LayananAppOpen.tandaiFaseIklanSelesai();
-  } else {
-    try {
-      await MobileAds.instance.initialize();
-      // Muat interstitial sejak awal supaya siap saat dibutuhkan. Tanpa ini
-      // LayananInterstisial tidak pernah dipanggil dan iklannya tidak muncul.
-      unawaited(LayananInterstisial.instance.muat());
-    } catch (e) {
-      debugPrint('AdMob tidak dapat diinisialisasi: $e');
-    }
-  }
   // Firebase diinisialisasi di sini, sebelum runApp, supaya status masuk
   // sudah diketahui saat halaman pertama dibangun.
   //

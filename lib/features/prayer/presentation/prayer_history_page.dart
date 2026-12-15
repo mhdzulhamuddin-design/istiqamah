@@ -7,7 +7,6 @@ import '../../../shared/widgets/app_bottom_nav.dart';
 import '../../../shared/widgets/app_header.dart';
 import '../../../shared/widgets/modern_card.dart';
 import '../../../shared/widgets/section_title.dart';
-import '../../ads/banner_iklan.dart';
 import '../models/prayer_log.dart';
 import '../providers/prayer_provider.dart';
 import 'widgets/prayer_history_item.dart';
@@ -157,7 +156,6 @@ class _PrayerHistoryPageState extends State<PrayerHistoryPage> {
                               },
                             ),
                         const SizedBox(height: AppSpacing.lg),
-                        const BannerIklan(),
                       ],
                     ),
                   ),

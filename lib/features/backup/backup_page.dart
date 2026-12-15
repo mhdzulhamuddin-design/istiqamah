@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../../app/theme.dart';
 import '../../shared/widgets/app_bottom_nav.dart';
 import '../../shared/widgets/app_header.dart';
-import '../ads/banner_iklan.dart';
 import '../backup/backup_service.dart';
 
 /// Halaman cadangan dan pemulihan data.
@@ -372,8 +371,6 @@ class _BackupPageState extends State<BackupPage> {
                       'dihitung ulang sendiri.',
                 ),
                 const SizedBox(height: 16),
-                // Iklan di akhir halaman cadangan, setelah semua penjelasan.
-                const BannerIklan(),
               ],
             ),
           ),

@@ -5,7 +5,6 @@ import '../../../shared/widgets/app_bottom_nav.dart';
 import '../../../shared/widgets/app_header.dart';
 import '../../../shared/widgets/modern_card.dart';
 import '../../../shared/widgets/section_title.dart';
-import '../../ads/banner_iklan.dart';
 import 'bacaan_nonquran.dart';
 import 'panduan_bacaan.dart';
 import 'skema_posisi_sholat.dart';
@@ -272,8 +271,6 @@ class _PanduanSholatPageState extends State<PanduanSholatPage> {
                       'membatalkan, tetapi mengurangi kesempurnaan sholat.',
                 ),
                 const SizedBox(height: 16),
-                // Iklan di akhir panduan, setelah seluruh materi selesai.
-                const BannerIklan(),
               ],
             ),
           ),

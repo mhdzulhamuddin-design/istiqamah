@@ -3,7 +3,6 @@ import '../../app/theme.dart';
 import '../../core/app_features.dart';
 import '../../shared/widgets/app_header.dart';
 import '../../shared/widgets/modern_card.dart';
-import '../ads/banner_iklan.dart';
 import 'doa_repository.dart';
 
 class DoaPage extends StatelessWidget {
@@ -217,16 +216,9 @@ class _LocalDoaList extends StatelessWidget {
     return ListView.separated(
       padding: EdgeInsets.fromLTRB(
           16, 8, 16, AppSpacing.bottomContentWithSafeArea(context)),
-      // +1 untuk banner di akhir daftar doa.
-      itemCount: DoaPage.doaList.length + 1,
+      itemCount: DoaPage.doaList.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        if (index == DoaPage.doaList.length) {
-          return const BannerIklan();
-        }
-        final doa = DoaPage.doaList[index];
-        return _doaCard(context, doa);
-      },
+      itemBuilder: (context, index) => _doaCard(context, DoaPage.doaList[index]),
     );
   }
 }
@@ -506,8 +498,6 @@ class _OnlineDoaListState extends State<_OnlineDoaList>
               _onlineCard(context, doa),
               const SizedBox(height: 12),
             ],
-          // Iklan di akhir daftar doa online.
-          const BannerIklan(),
         ],
       ),
     );

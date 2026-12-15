@@ -1,11 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme.dart';
 import '../../../core/qari_catalog.dart';
 import '../../../shared/widgets/app_header.dart';
 import '../../../shared/widgets/modern_card.dart';
 import '../../quran/murottal_download.dart';
-import '../../ads/banner_iklan.dart';
 
 /// Halaman Kelola Unduhan Murottal Offline
 class AudioDownloadsPage extends StatefulWidget {
@@ -81,14 +80,9 @@ class _AudioDownloadsPageState extends State<AudioDownloadsPage> {
                           16,
                           AppSpacing.bottomContentWithSafeArea(context),
                         ),
-                        // +1 untuk banner di akhir daftar unduhan.
-                        itemCount: _items.length + 1,
-                        itemBuilder: (context, index) {
-                          if (index == _items.length) {
-                            return const BannerIklan();
-                          }
-                          return _buildItem(_items[index]);
-                        },
+                        itemCount: _items.length,
+                        itemBuilder: (context, index) =>
+                            _buildItem(_items[index]),
                       ),
           ),
         ],

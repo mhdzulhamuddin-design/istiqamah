@@ -6,7 +6,6 @@ import '../../app/theme.dart';
 import '../../core/app_version.dart';
 import '../../shared/widgets/app_header.dart';
 import '../../shared/widgets/quran_logo.dart';
-import '../ads/banner_iklan.dart';
 
 /// Email tujuan masukan. Ganti bila aplikasi sudah punya alamat resmi.
 const String kFeedbackEmail = 'appistiqamah@gmail.com';
@@ -220,8 +219,6 @@ class HelpCenterPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        // Iklan di akhir Pusat Bantuan, setelah daftar pertanyaan.
-        const BannerIklan(),
       ],
     );
   }
@@ -333,10 +330,6 @@ class PrivacyPolicyPage extends StatelessWidget {
                 'Adzan.',
             'Kami tidak melacak perilaku Anda dan tidak menggunakan analitik '
                 'pihak ketiga.',
-            'Iklan banner dari Google AdMob tampil di bagian bawah beberapa '
-                'halaman. Iklan tidak pernah memblokir isi aplikasi.',
-            'Ada juga iklan pembuka yang muncul setiap kali aplikasi '
-                'dibuka, sebelum layar splash aplikasi.',
             'Bila Anda memilih masuk, data check-in dan bintang Anda '
                 'disimpan di akun Firebase, bukan di perangkat. Tanpa akun, '
                 'jumlah bintang selalu 0.',
@@ -386,7 +379,6 @@ class PrivacyPolicyPage extends StatelessWidget {
             'Berkas audio murottal saat diputar atau diunduh',
             'Video kajian dari layanan pihak ketiga saat Anda memutarnya',
             'Check-in dan bintang ke Firebase, hanya bila Anda masuk',
-            'Permintaan iklan dari Google AdMob',
           ],
         ),
         const SizedBox(height: 12),
@@ -412,8 +404,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             'Kami tidak menjual data Anda. Data hanya dikirim ke layanan yang '
                 'diperlukan untuk menjalankan fitur, misalnya Firebase bila '
                 'Anda memilih masuk. Kami tidak menggunakan analitik pihak '
-                'ketiga. Iklan yang tampil di aplikasi ini berasal dari Google '
-                'AdMob dan diatur oleh Google, bukan oleh kami.',
+                'ketiga dan tidak menampilkan iklan.',
             'Foto yang Anda pilih lewat Edit Profil hanya disimpan di perangkat '
                 'dan tidak diunggah. Foto dari akun Google bila tersedia hanya '
                 'ditampilkan, bukan disimpan di server kami. Aplikasi tidak '
@@ -582,8 +573,6 @@ class AboutPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        // Iklan di akhir halaman Tentang, setelah versi dan sumber data.
-        const BannerIklan(),
       ],
     );
   }

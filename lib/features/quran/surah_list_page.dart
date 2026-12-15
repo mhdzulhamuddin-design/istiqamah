@@ -9,9 +9,9 @@ import '../../app/theme.dart';
 import '../../core/quran_data.dart';
 import '../../core/quran_repository.dart';
 import '../../core/settings_provider.dart';
+import '../../shared/widgets/app_bottom_nav.dart';
 import '../../shared/widgets/app_header.dart';
 import '../../shared/widgets/section_title.dart';
-import '../ads/bawah_navigasi_dengan_iklan.dart';
 import 'juz_data.dart';
 import 'models/reading_progress.dart';
 import 'murottal_download.dart';
@@ -30,7 +30,6 @@ const double _kartuProgresTurun = 24;
 ///
 /// Susunannya mengikuti referensi terbaru: hero hijau dengan ajakan membaca,
 /// kartu progres yang melayang, empat pintasan, daftar seluruh 114 surah, dan
-/// banner fitur unggulan.
 class SurahListPage extends StatefulWidget {
   const SurahListPage({super.key});
 
@@ -141,7 +140,7 @@ class _SurahListPageState extends State<SurahListPage> {
             ),
           ],
         ),
-        bottomNavigationBar: const BawahNavigasiDenganIklan(currentIndex: 1),
+        bottomNavigationBar: const AppBottomNav(currentIndex: 1),
       ),
     );
   }
@@ -1279,7 +1278,6 @@ class _OctagonPainter extends CustomPainter {
       oldDelegate.color != color;
 }
 
-/// Banner ajakan mengenal fitur aplikasi di bagian bawah halaman.
 class _FeaturedBanner extends StatelessWidget {
   const _FeaturedBanner();
 

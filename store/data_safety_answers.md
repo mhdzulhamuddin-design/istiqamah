@@ -9,8 +9,8 @@ bookmark/riwayat. Semua klaim di bawah berasal dari audit kode saat ini.
 - **Apakah data dienkripsi saat transit?** **YA** — seluruh lalu lintas HTTPS.
 - **Apakah pengguna bisa meminta penghapusan data?** **YA** — tombol di aplikasi
   dan halaman web `https://<DOMAIN>/hapus-akun`.
-- **Apakah aplikasi berisi iklan?** **YA** — banner AdMob dan iklan pembuka.
-- **Apakah memakai ID iklan/pelacak?** **YA** — Google AdMob.
+- **Apakah aplikasi berisi iklan?** **TIDAK**.
+- **Apakah memakai ID iklan/pelacak?** **TIDAK**.
 - **Families Policy?** Tidak.
 
 ## Data yang dikumpulkan
@@ -23,7 +23,7 @@ bookmark/riwayat. Semua klaim di bawah berasal dari audit kode saat ini.
 | Photos & video — Photos | TIDAK | Foto profil yang dipilih hanya tersimpan lokal, tidak dikirim | - | - |
 | Location — Approximate location | YA | Opsional, dikumpulkan | Fitur aplikasi (jadwal shalat) | Ya |
 | App activity — In-app interactions | YA | Opsional, dikumpulkan | Fitur aplikasi | Tidak |
-| Device or other IDs — Advertising ID / Device ID | YA | Dikumpulkan (oleh Google) | Iklan | Tidak |
+| Device or other IDs — Advertising ID / Device ID | TIDAK | Aplikasi tidak memakai SDK iklan atau pelacak | - | - |
 
 ### Email
 Dipakai Firebase Authentication untuk membuat akun, mengenali pengguna, dan
@@ -61,9 +61,8 @@ shalat, target harian, kota, pengaturan tema/font, doa, dan Al-Qur'an terunduh.
 Masuk akun bersifat opsional.
 
 ### Device/other IDs — ID iklan
-Google Mobile Ads membaca ID iklan dan informasi perangkat untuk menampilkan
-serta membatasi frekuensi iklan. Pengumpulannya dilakukan Google; pengguna
-dapat mematikan personalisasi iklan di Setelan Android. Tujuan: **Iklan**.
+Tidak dikumpulkan. Paket `google_mobile_ads` sudah dihapus; aplikasi tidak
+menampilkan iklan dan tidak memakai ID perangkat untuk iklan atau pelacakan.
 
 ## Tidak dicentang
 Alamat/telepon, kontak, pesan, foto/video (foto profil yang dipilih hanya
@@ -82,7 +81,7 @@ sudah ada), informasi keuangan, kesehatan, dan **lokasi presisi**.
 
 | Google Sign-In | Surel, nama | Personal info |
 | Aladhan API | Koordinat kota pilihan | Approximate location |
-| Google Mobile Ads | ID iklan, tipe perangkat, versi OS | Device/other IDs |
+
 | YouTube / `i.ytimg.com` | Permintaan video & thumbnail | Bukan data pengguna |
 | `cdn.islamic.network` | Berkas audio murottal | Bukan data pengguna |
 | `api.myquran.com` | Daftar doa publik | Bukan data pengguna |
@@ -100,12 +99,12 @@ sudah ada), informasi keuangan, kesehatan, dan **lokasi presisi**.
 Mengumpulkan/membagikan data?        YA
 Terenkripsi saat transit?             YA
 Bisa minta penghapusan?               YA (in-app + web)
-Berisi iklan?                         YA
+Berisi iklan?                         TIDAK
 Email / Name / User ID                CENTANG
 Photos                                TIDAK (foto hanya lokal)
 Approximate location                  CENTANG (diproses sementara)
 Precise location                      TIDAK
 App activity                          CENTANG
 Device/other IDs                      CENTANG
-Tujuan: App functionality, Account management, Ads (ID iklan saja)
+Tujuan: App functionality, Account management (tanpa iklan)
 ```

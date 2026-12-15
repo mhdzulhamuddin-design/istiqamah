@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 /// Aset ikon lokal yang tersedia di `assets/icons/`.
 ///

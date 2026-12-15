@@ -15,7 +15,7 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Justifikasi izin | Siap: `store/justifikasi_izin.md` (ditulis ulang) |
 | Target SDK | **Siap: 36** (compileSdk & targetSdk sudah dinaikkan) |
 | Format unggahan | **Perlu AAB**, bukan APK |
-| ID AdMob produksi | **Ditunda sesuai permintaan**: rilis pertama pakai ID uji; ganti di rilis berikutnya (`versionCode` naik) |
+| Iklan / AdMob | **Dihapus**: tidak ada SDK iklan, tidak perlu ID AdMob |
 | Aturan Firestore | **Terbit** (14 Des 2026); akses tanpa auth ditolak 403. Storage dihapus, tetap Spark |
 | Penghapusan akun via web | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/hapus-akun/` |
 | Dukungan 16 KB page size | Siap: `store/16kb_check.md`, 0 library arm64 bermasalah |
@@ -32,13 +32,8 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
    flutter build appbundle --release --no-pub
    ```
    Play mewajibkan Android App Bundle untuk aplikasi baru sejak 2021.
-3. **Ganti ID AdMob uji dengan ID produksi (ditunda).** Rilis pertama sengaja
-   memakai default `ca-app-pub-3940256099942544~3347511713` (ID uji resmi).
-   Sesuai permintaan, ID produksi dipakai setelah aplikasi terbit — dan itu
-   mensyaratkan upload baru dengan `versionCode` lebih tinggi. Kirim ID asli:
-   ```powershell
-   flutter build appbundle --release --no-pub -PadmobAppId=ca-app-pub-XXXX~YYYY
-   ```
+3. **Tidak ada AdMob.** Paket `google_mobile_ads`, banner, iklan pembuka, dan
+   placeholder `admobAppId` sudah dihapus. Tidak perlu ID aplikasi iklan.
 4. **Publikasikan aturan Firestore.** Berkas siap: `firestore.rules`. Deploy
    dengan `firebase deploy --only firestore:rules --project appistiqamah-5798f`
    atau salin manual di Firebase Console → Firestore → Rules → Publish.
@@ -62,14 +57,14 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 3. **Data Safety sudah ditulis ulang.** `store/data_safety_answers.md` kini
    mencerminkan kode: akun (surel, nama, UID, foto opsional), check-in &
    bintang sebagai satu-satunya data server, local-only bookmark/riwayat,
-   koordinat kota ke Aladhan sebagai *approximate location*, ID iklan AdMob,
-   tanpa GPS/lokasi presisi dan tanpa `USE_EXACT_ALARM`.
+   koordinat kota ke Aladhan sebagai *approximate location*, tanpa iklan, tanpa
+   GPS/lokasi presisi dan tanpa `USE_EXACT_ALARM`.
 4. **Justifikasi izin sudah ditulis ulang.** `store/justifikasi_izin.md`
    membahas hanya izin yang ada di manifest, termasuk `CAMERA` (opsional) dan
    `WAKE_LOCK`; tidak lagi menyebut lokasi atau `USE_EXACT_ALARM`.
 5. **Content rating sudah diselaraskan.** `store/content_rating_answers.md`
-   sudah menghapus rujukan Masjid Terdekat/GPS dan mencantumkan iklan AdMob,
-   video kajian, dan akun.
+   sudah menghapus rujukan Masjid Terdekat/GPS dan iklan, serta mencantumkan
+   video kajian dan akun.
 
 ## 3. Store listing & operasional
 - Screenshot sudah di-refresh dari golden test terbaru lewat

@@ -7,7 +7,6 @@ import '../../app/theme.dart';
 import '../../shared/widgets/app_bottom_nav.dart';
 import '../../shared/widgets/app_header.dart';
 import '../../shared/widgets/modern_card.dart';
-import '../ads/banner_iklan.dart';
 import 'cached_thumbnail.dart';
 import 'kajian_feed_service.dart';
 import 'video_kajian_section.dart';
@@ -126,8 +125,6 @@ class _KajianPageState extends State<KajianPage> {
                 children: [
                   for (final video in videos) _buildKartu(context, video),
                   const SizedBox(height: 4),
-                  // Iklan di akhir daftar, bukan di antara kartu kajian.
-                  const BannerIklan(),
                 ],
               ),
             ),

@@ -6,7 +6,6 @@ import '../../core/settings_provider.dart';
 import '../../shared/widgets/app_bottom_nav.dart';
 import '../../shared/widgets/app_header.dart';
 import '../../shared/widgets/modern_card.dart';
-import '../ads/banner_iklan.dart';
 import '../prayer/models/prayer_log.dart';
 import '../prayer/providers/prayer_provider.dart';
 import 'activity_service.dart';
@@ -83,7 +82,6 @@ class _IstiqamahPageState extends State<IstiqamahPage> {
                 const SizedBox(height: 12),
                 _targetCard(context),
                 const SizedBox(height: 4),
-                const BannerIklan(),
               ],
             ),
           ),

@@ -6,7 +6,6 @@ import '../../../shared/widgets/app_bottom_nav.dart';
 import '../../../shared/widgets/app_header.dart';
 import '../../../shared/widgets/modern_card.dart';
 import '../../../shared/widgets/section_title.dart';
-import '../../ads/banner_iklan.dart';
 import '../data/prayer_repository.dart';
 import '../providers/prayer_provider.dart';
 
@@ -130,9 +129,7 @@ class _PrayerStatisticsPageState extends State<PrayerStatisticsPage> {
                               ),
                             ),
                             const SizedBox(height: 16),
-                            // Iklan di bawah seluruh statistik, bukan di
                             // antara kartu-kartu.
-                            const BannerIklan(),
                           ],
                         ),
                       ),

@@ -123,13 +123,12 @@ tidak termasuk definisi "berbagi lokasi" pada kuestioner.
 |---|---|
 | Ada pembelian dalam aplikasi? | **TIDAK** |
 | Ada penjualan digital? | **TIDAK** |
-| Aplikasi berisi iklan? | **YA** |
-| Aplikasi memakai ID iklan atau ID pelacak? | **YA** |
+| Aplikasi berisi iklan? | **TIDAK** |
+| Aplikasi memakai ID iklan atau ID pelacak? | **TIDAK** |
 
-Aplikasi memakai Google Mobile Ads (AdMob) untuk iklan banner dan iklan
-pembuka. ID iklan memang dikumpulkan - itu memang gunanya AdMob.
-
-Tidak ada SDK pembelian atau pembayaran digital.
+SDK `google_mobile_ads` sudah dihapus. Aplikasi tidak menampilkan iklan dan
+tidak memakai ID iklan/pelacak. Tidak ada pula SDK pembelian atau pembayaran
+digital.
 
 ### 9. Akses internet dan data pengguna
 
@@ -185,8 +184,8 @@ Judi                                      Ada rujukan (konteks larangan)
 Konten buatan pengguna                    Tidak ada
 Berbagi lokasi                            Tidak ada
 Pembelian digital                         Tidak ada
-Iklan                                     Ada (iklan banner dan iklan pembuka)
-ID iklan / pelacak                        Ada (dikumpulkan oleh Google AdMob)
+Iklan                                     TIDAK
+ID iklan / pelacak                        TIDAK
 Target umur                               13 ke atas
 ```
 

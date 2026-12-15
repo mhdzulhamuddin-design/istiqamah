@@ -87,7 +87,6 @@ class AppSpacing {
 
   /// Jarak konten ke tepi bawah halaman.
   ///
-  /// Halaman yang memakai `AppBottomNav` atau `BawahNavigasiDenganIklan`
   /// tidak perlu menambahkan `viewPadding.bottom` lagi. Bottom navigation
   /// sudah memakai `SafeArea`, jadi menambahkan inset sistem sekali lagi
   /// membuat ruang kosong di bawah konten terlihat terlalu jauh.

@@ -19,9 +19,6 @@ class _SplashPageState extends State<SplashPage>
 
   /// True kalau animasi splash sudah dimulai.
   ///
-  /// Animasi baru dimulai setelah fase iklan selesai. Kalau dimulai dari
-  /// awal, splash-nya sudah selesai beranimasi di belakang layar iklan, dan
-  /// yang muncul setelah iklan ditutup bukan animasi splash melainkan beranda.
   bool _splashMulai = false;
 
   @override
@@ -46,8 +43,6 @@ class _SplashPageState extends State<SplashPage>
       ),
     );
 
-    // Menunggu fase iklan. Kalau iklannya sudah selesai (mis. pengguna
-    //igation dari recent, atau iklannya gagal dimuat), splash langsung
     // berjalan.
     if (SplashState.iklanSelesai.value) {
       _mulaiSplash();
@@ -70,9 +65,7 @@ class _SplashPageState extends State<SplashPage>
     });
   }
 
-  /// Tunggu fase iklan pembuka selesai, lalu pindah ke beranda.
   ///
-  /// Ada batas waktu supaya splash tidak menggantung selamanya kalau iklannya
   /// tidak pernah selesai (misalnya jaringan mati di tengah pemuatan).
   Future<void> _tungguIklanLaluPindah() async {
     for (var i = 0; i < 60; i++) {
@@ -112,13 +105,8 @@ class _SplashPageState extends State<SplashPage>
                 painter: _BackgroundPatternPainter(),
               ),
             ),
-            // Isi splash baru muncul SETELAH fase iklan selesai.
             //
-            // Tanpa ini, urutannya jadi: splash terlihat dulu, lalu iklan
-            // menutupinya, lalu splash terlihat lagi setelah iklan ditutup.
-            // Yang diminta adalah iklannya yang lebih dulu, baru splash-nya.
             //
-            // Selama fase iklan berjalan, yang tampil hanya latar gradien —
             // persis seperti layar splash Android milik sistem, jadi tidak
             // ada kedipan kosong yang aneh.
             ValueListenableBuilder<bool>(

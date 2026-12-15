@@ -54,7 +54,6 @@ void main() {
         GoRoute(
           path: '/',
           builder: (_, __) => HomePage(
-            tampilIklan: false,
             waktuPratinjau: DateTime(2026, 11, 27),
           ),
         ),

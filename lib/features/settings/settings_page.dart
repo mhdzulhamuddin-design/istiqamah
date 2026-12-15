@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../app/app.dart';
+import '../../shared/widgets/app_bottom_nav.dart';
 import '../../app/theme.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/auth/fitur_terkunci.dart';
@@ -16,7 +17,6 @@ import '../../core/settings_provider.dart';
 import 'account_card.dart';
 import 'foto_profil_service.dart';
 import 'settings_header.dart';
-import '../ads/bawah_navigasi_dengan_iklan.dart';
 import '../home/ornamen_masjid.dart';
 import '../../shared/widgets/modern_card.dart';
 import '../quran/murottal_download.dart';
@@ -133,10 +133,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             ),
           ],
         ),
-        // Iklan menumpang di atas tab bar, jadi tidak ada banner lagi di dalam
-        // isi halaman ini. Dua iklannya berdempetan di layar yang sama hanya
         // menambah kesal tanpa menambah pendapatan.
-        bottomNavigationBar: const BawahNavigasiDenganIklan(currentIndex: 3),
+        bottomNavigationBar: const AppBottomNav(currentIndex: 3),
       );
 
   /// Header dan kartu akun disatukan dalam satu Stack seperti halaman Beranda.

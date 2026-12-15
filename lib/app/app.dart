@@ -41,8 +41,6 @@ import '../shared/widgets/exit_on_back_press.dart';
 import '../features/audio/presentation/audio_player_page.dart';
 import '../features/audio/presentation/audio_settings_page.dart';
 import '../features/audio/presentation/audio_downloads_page.dart';
-import '../features/ads/konfigurasi_iklan.dart';
-import '../features/ads/pengatur_app_open.dart';
 import 'theme.dart';
 
 final themeModeProvider = ValueNotifier(ThemeMode.light);
@@ -194,12 +192,6 @@ class IstiqamahApp extends ConsumerWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             routerConfig: router,
-            // Pengatur App Open Ad membungkus seluruh aplikasi, karena iklannya
-            // muncul saat aplikasi masuk ke latar depan, bukan saat pengguna
-            // menekan tombol tertentu.
-            builder: (context, child) => KonfigurasiIklan.diaktifkan
-                ? PengaturAppOpen(child: child ?? const SizedBox.shrink())
-                : (child ?? const SizedBox.shrink()),
           ),
         ),
       ),

@@ -105,17 +105,12 @@ td { color: var(--teks-lembut); }
 <main>
 <h1>Kebijakan Privasi - Istiqamah</h1>
 <p>Tanggal berlaku: 14 Desember 2026 Versi: 2.4</p>
-<p>Perubahan dari versi 2.3: fitur Masjid Terdekat dan izin GPS sudah dihapus; sinkronisasi cloud sekarang hanya untuk tanggal check-in dan jumlah bintang; foto profil yang dipilih pengguna hanya tersimpan lokal; tautan penghapusan akun berbasis web sudah tersedia.</p>
+<p>Perubahan dari versi 2.3: fitur Masjid Terdekat dan izin GPS sudah dihapus; sinkronisasi cloud sekarang hanya untuk tanggal check-in dan jumlah bintang; foto profil yang dipilih pengguna hanya tersimpan lokal; iklan AdMob dihapus; tautan penghapusan akun berbasis web sudah tersedia.</p>
 <hr>
 <h2>1. Ringkasan</h2>
 <p>Istiqamah adalah aplikasi ibadah. <strong>Aplikasi tetap berfungsi penuh tanpa akun dan tanpa internet</strong> untuk membaca Al-Qur'an, jadwal shalat, doa, dzikir, panduan shalat, tasbih, dan kalender Hijriah.</p>
 <p>Aplikasi ini <strong>tidak memakai pelacak dan tidak mengumpulkan analitik penggunaan</strong>.</p>
-<p>Aplikasi menampilkan iklan dari Google AdMob:</p>
-<ol><li><strong>Iklan banner</strong> di bagian bawah beberapa halaman, dan di atas navigasi</li></ol>
-<p>bawah pada empat tab utama.</p>
-<ol><li><strong>Iklan pembuka</strong> yang muncul sebelum layar splash setiap kali aplikasi</li></ol>
-<p>dibuka.</p>
-<p>Iklan adalah pelengkap dan tidak pernah memblokasi isi aplikasi. Data yang diproses pengumpul iklan dijelaskan di bagian 5.</p>
+<p>Aplikasi <strong>tidak menampilkan iklan</strong> dan tidak memakai SDK periklanan.</p>
 <p>Bila Anda memilih masuk, <strong>hanya tanggal check-in dan jumlah bintang</strong> yang disimpan di akun Firebase Anda. Tanpa akun, bintang selalu 0 dan check-in tidak tersedia.</p>
 <hr>
 <h2>2. Data yang disimpan di perangkat</h2>
@@ -139,11 +134,11 @@ td { color: var(--teks-lembut); }
 <p>Aplikasi tidak mengumpulkan:</p>
 <ul><li>lokasi presisi / GPS, riwayat perjalanan, atau koordinat dari perangkat;</li><li>kontak, pesan, riwayat panggilan, berkas, atau catatan pribadi;</li><li>mikrofon atau rekaman audio;</li><li>analitik penggunaan dan pelaporan galat;</li><li>informasi keuangan, kesehatan, ras, politik, atau orientasi.</li></ul>
 <p>Foto yang Anda pilih untuk profil juga tidak dikirim ke server; berkasnya hanya ada di perangkat.</p>
-<p>Pengecualian untuk iklan: Google AdMob dapat mengumpulkan ID iklan dan identitas perangkat sesuai kebijakan Google. Pengguna dapat mematikan iklan personalisasi di setelan Android.</p>
+<p>Aplikasi tidak memakai ID iklan atau ID pelacak.</p>
 <hr>
 <h2>5. Pihak ketiga</h2>
 <div class="tabel-bungkus"><table><tr><th>Layanan</th><th>Data yang dikirim</th><th>Tujuan</th></tr><tr><td>Firebase Authentication</td><td>Surel, nama, UID</td><td>Akun dan masuk</td></tr><tr><td>Cloud Firestore</td><td>Tanggal check-in, jumlah bintang</td><td>Data akun antar perangkat</td></tr></table></div>
-<div class="tabel-bungkus"><table><tr><th>Google Sign-In</th><th>Surel dan nama saat Anda memilih masuk dengan Google</th><th>Akun</th></tr><tr><td>Aladhan API</td><td>Koordinat kota yang dipilih</td><td>Jadwal shalat</td></tr><tr><td>Islamic Network CDN</td><td>Permintaan berkas audio</td><td>Murottal</td></tr><tr><td>MyQuran API</td><td>Permintaan daftar doa</td><td>Doa online</td></tr><tr><td>YouTube / <code>i.ytimg.com</code></td><td>Permintaan video dan thumbnail</td><td>Kajian</td></tr><tr><td>Google AdMob</td><td>ID iklan, tipe perangkat, versi OS</td><td>Iklan</td></tr></table></div>
+<div class="tabel-bungkus"><table><tr><th>Google Sign-In</th><th>Surel dan nama saat Anda memilih masuk dengan Google</th><th>Akun</th></tr><tr><td>Aladhan API</td><td>Koordinat kota yang dipilih</td><td>Jadwal shalat</td></tr><tr><td>Islamic Network CDN</td><td>Permintaan berkas audio</td><td>Murottal</td></tr><tr><td>MyQuran API</td><td>Permintaan daftar doa</td><td>Doa online</td></tr><tr><td>YouTube / <code>i.ytimg.com</code></td><td>Permintaan video dan thumbnail</td><td>Kajian</td></tr></table></div>
 <p>Seluruh lalu lintas memakai koneksi terenkripsi (HTTPS). Aturan Firestore membatasi akses hanya pada folder UID milik sendiri.</p>
 <hr>
 <h2>6. Menghapus data dan akun</h2>
@@ -162,7 +157,7 @@ td { color: var(--teks-lembut); }
 <p>Anda dapat membuat berkas cadangan sendiri lewat <strong>Pengaturan -&gt; Cadangan Data</strong>. Berkas disimpan di perangkat dan Anda yang menentukan tempat penyimpannya. Android juga dapat menyalin data aplikasi bila Pencadangan Google aktif; pengaturan itu dikendalikan sistem, bukan aplikasi.</p>
 <hr>
 <h2>8. Izin yang diminta</h2>
-<div class="tabel-bungkus"><table><tr><th>Izin</th><th>Alasan</th></tr><tr><td>Notifikasi</td><td>Waktu shalat, adzan, dan pengingat</td></tr><tr><td>Layar penuh</td><td>Menampilkan adzan saat perangkat terkunci</td></tr><tr><td>Alarm tepat waktu</td><td>Notifikasi shalat tepat waktu; ada fallback bila ditolak</td></tr><tr><td>Layanan latar belakang media</td><td>Murottal tetap berbunyi saat aplikasi ditutup</td></tr><tr><td>Bangun setelah reboot</td><td>Memulihkan jadwal notifikasi</td></tr><tr><td>Getaran</td><td>Isyarat saat adzan</td></tr><tr><td>Internet</td><td>Jadwal shalat, doa, murottal, kajian, akun, dan iklan</td></tr><tr><td>Kamera</td><td>Opsional, hanya untuk foto profil yang tersimpan lokal</td></tr></table></div>
+<div class="tabel-bungkus"><table><tr><th>Izin</th><th>Alasan</th></tr><tr><td>Notifikasi</td><td>Waktu shalat, adzan, dan pengingat</td></tr><tr><td>Layar penuh</td><td>Menampilkan adzan saat perangkat terkunci</td></tr><tr><td>Alarm tepat waktu</td><td>Notifikasi shalat tepat waktu; ada fallback bila ditolak</td></tr><tr><td>Layanan latar belakang media</td><td>Murottal tetap berbunyi saat aplikasi ditutup</td></tr><tr><td>Bangun setelah reboot</td><td>Memulihkan jadwal notifikasi</td></tr><tr><td>Getaran</td><td>Isyarat saat adzan</td></tr><tr><td>Internet</td><td>Jadwal shalat, doa, murottal, kajian, dan akun</td></tr><tr><td>Kamera</td><td>Opsional, hanya untuk foto profil yang tersimpan lokal</td></tr></table></div>
 <p>Aplikasi <strong>tidak</strong> meminta izin lokasi, mikrofon, atau kontak.</p>
 <hr>
 <h2>9. Anak</h2>

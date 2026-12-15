@@ -6,7 +6,6 @@ import '../../core/app_features.dart';
 import '../../shared/widgets/app_header.dart';
 import '../../shared/widgets/circle_feature_tile.dart';
 import '../../shared/widgets/modern_card.dart';
-import '../ads/banner_iklan.dart';
 
 /// Halaman "Lihat Semua": menampilkan seluruh fitur aplikasi, dikelompokkan
 /// per kategori.
@@ -76,10 +75,8 @@ class _AllFeaturesPageState extends State<AllFeaturesPage> {
                   ),
                   const SizedBox(height: 20),
                 ],
-                // Iklan di akhir daftar, setelah semua kategori. Bukan di
                 // antara kategori, karena itu memotong kelompok dan
                 // membuat daftar terasa berantakan.
-                const BannerIklan(),
               ],
             ),
           ),

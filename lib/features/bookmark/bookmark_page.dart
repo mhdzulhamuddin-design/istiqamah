@@ -7,7 +7,6 @@ import '../../core/auth/fitur_terkunci.dart';
 import '../../core/quran_repository.dart';
 import '../../shared/widgets/app_bottom_nav.dart';
 import '../../shared/widgets/app_header.dart';
-import '../ads/banner_iklan.dart';
 import '../quran/data/bookmark_service.dart';
 import '../quran/juz_data.dart';
 
@@ -127,7 +126,6 @@ class _BookmarkPageState extends ConsumerState<BookmarkPage> {
               memuat: _memuat,
             ),
           ),
-          // Banner hanya muncul kalau belum masuk. Setelah masuk, baris ini
           // hilang dan daftar naik ke atas tanpa tersisa ruang kosong.
           if (ref.watch(authStateProvider).valueOrNull == null)
             const Padding(
@@ -226,14 +224,12 @@ class _BookmarkPageState extends ConsumerState<BookmarkPage> {
             16,
             AppSpacing.bottomContent,
           ),
-          // +1 untuk banner di akhir daftar.
           itemCount: items.length + 1,
           separatorBuilder: (_, __) => const SizedBox(height: 10),
           itemBuilder: (c, i) {
             if (i == items.length) {
               return const Padding(
                 padding: EdgeInsets.only(top: 8),
-                child: BannerIklan(),
               );
             }
             return _BookmarkCard(

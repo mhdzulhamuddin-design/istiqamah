@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme.dart';
+import '../../shared/widgets/app_bottom_nav.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/hijri_date.dart';
 import '../../core/l10n/app_strings.dart';
@@ -21,8 +22,6 @@ import '../../shared/widgets/section_title.dart';
 import '../activity/check_in_card.dart';
 import '../activity/star_service.dart';
 import '../activity/ibadah_hari_ini_card.dart';
-import '../ads/banner_iklan.dart';
-import '../ads/bawah_navigasi_dengan_iklan.dart';
 import '../notifications/pemberitahuan_service.dart';
 import '../news/kabar_islam_section.dart';
 import '../prayer/models/prayer_log.dart';
@@ -54,12 +53,8 @@ String sapaanWaktuBeranda({DateTime? now}) {
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({
     super.key,
-    this.tampilIklan = true,
     this.waktuPratinjau,
   });
-
-  /// Dimatikan hanya untuk pratinjau/golden supaya tidak memanggil plugin iklan.
-  final bool tampilIklan;
 
   /// Tanggal tetap untuk pratinjau/golden agar hitungan agenda deterministik.
   final DateTime? waktuPratinjau;
@@ -285,7 +280,6 @@ class _HomePageState extends ConsumerState<HomePage>
                       const SizedBox(height: 12),
                       HadithHariIniCard(now: widget.waktuPratinjau),
                       const SizedBox(height: 16),
-                      _iklan(),
                     ]),
                   ),
                 ),
@@ -294,10 +288,7 @@ class _HomePageState extends ConsumerState<HomePage>
           ),
         ),
       ),
-      bottomNavigationBar: BawahNavigasiDenganIklan(
-        currentIndex: 0,
-        tampilIklan: widget.tampilIklan,
-      ),
+      bottomNavigationBar: const AppBottomNav(currentIndex: 0),
     );
   }
 
@@ -325,11 +316,6 @@ class _HomePageState extends ConsumerState<HomePage>
     if (!mounted) return;
     setState(_refreshDailyVerse);
   }
-
-  /// Banner iklan. Bingkai abu-abu sebelumnya membuat iklan terlihat seperti
-  /// kartu yang rusak; banner sudah punya alas sendiri dari [BannerIklan].
-  Widget _iklan() =>
-      widget.tampilIklan ? const BannerIklan() : const SizedBox.shrink();
 
   // --- Header hijau dan kartu ringkasan ---------------------------------
 

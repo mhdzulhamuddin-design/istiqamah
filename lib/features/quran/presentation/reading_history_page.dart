@@ -10,7 +10,6 @@ import '../../../shared/widgets/app_header.dart';
 import '../../../shared/widgets/modern_card.dart';
 import '../providers/reading_history_provider.dart';
 import '../models/reading_progress.dart';
-import '../../ads/banner_iklan.dart';
 
 /// Halaman Riwayat Bacaan.
 class ReadingHistoryPage extends ConsumerStatefulWidget {
@@ -81,14 +80,11 @@ class _ReadingHistoryPageState extends ConsumerState<ReadingHistoryPage> {
         return ListView.builder(
           padding: EdgeInsets.fromLTRB(
               16, 16, 16, AppSpacing.bottomContentWithSafeArea(context)),
-          // +1 untuk banner di akhir daftar.
           itemCount: sortedDates.length + 1,
           itemBuilder: (context, index) {
-            // Item terakhir bukan tanggal, tapi iklan.
             if (index == sortedDates.length) {
               return const Padding(
                 padding: EdgeInsets.only(top: 16),
-                child: BannerIklan(),
               );
             }
             final dateStr = sortedDates[index];

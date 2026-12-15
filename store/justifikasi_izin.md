@@ -58,7 +58,7 @@ tidak mengirim data. Notifikasi tetap ditampilkan oleh
 **Dipakai di:** `AdhanPlayer` saat memutar adzan.
 
 **Alasan:** memberi isyarat getar ketika adzan berbunyi dan pengguna mengizinkan
-getar. Tidak dipakai untuk notifikasi iklan atau analitik.
+getar. Tidak dipakai untuk notifikasi iklan maupun analitik.
 
 ## 7. FOREGROUND_SERVICE + FOREGROUND_SERVICE_MEDIA_PLAYBACK
 **Dipakai di:** `com.ryanheise.audioservice.AudioService` (manifest) lewat
@@ -83,7 +83,7 @@ diunggah ke server.
 ## 9. INTERNET
 **Alasan:** dibutuhkan untuk jadwal shalat (Aladhan), doa online, audio
 murottal, video kajian, Google Sign-In, Firebase (akun, check-in, bintang,
-foto profil), dan AdMob. Fitur inti Al-Qur'an, doa, tasbih, dan kalender tetap
+foto profil). Fitur inti Al-Qur'an, doa, tasbih, dan kalender tetap
 berjalan offline.
 
 ---

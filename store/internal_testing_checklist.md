@@ -11,7 +11,7 @@ Dokumen ini dipakai setelah AAB siap diunggah ke Play Console.
 
 ## Sebelum upload
 - [ ] `versionCode` sudah naik (`1.1.0+3` / `3`) dan belum pernah dipakai.
-- [ ] AAB dibangun dengan ID AdMob produksi (`-PadmobAppId=...`).
+- [ ] AAB dibangun tanpa AdMob (`flutter build appbundle --release --no-pub`).
 - [ ] Aturan Firestore & Storage sudah terbit (`firebase deploy ...`).
 - [ ] URL kebijakan privasi dan penghapusan akun sudah aktif dan bisa dibuka.
 - [ ] Data Safety & content rating sudah diisi sesuai `store/`.
@@ -39,8 +39,8 @@ Dokumen ini dipakai setelah AAB siap diunggah ke Play Console.
 - [ ] Dua widget tampil: "Shalat" dan "Ibadah Hari Ini"; keduanya memperbarui
       data saat aplikasi dibuka.
 
-### Iklan & jaringan
-- [ ] Iklan banner muncul, iklan pembuka tidak menghalangi splash.
+### Jaringan
+- [ ] Tidak ada iklan yang muncul di halaman mana pun.
 - [ ] Kabar Islam dan Kajian tetap menampilkan fallback saat offline.
 - [ ] Jadwal sholat dan kiblat tetap memakai kota tersimpan saat offline.
 

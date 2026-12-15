@@ -14,7 +14,6 @@ import '../../shared/widgets/section_title.dart';
 import '../activity/activity_dashboard_card.dart';
 import '../activity/check_in_service.dart';
 import '../activity/star_service.dart';
-import '../ads/banner_iklan.dart';
 import '../prayer/models/prayer_log.dart';
 import '../prayer/presentation/widgets/prayer_progress_card.dart';
 import '../prayer/providers/prayer_provider.dart';
@@ -157,10 +156,7 @@ class _HijriCalendarPageState extends State<HijriCalendarPage> {
                 // Ringkasan aktivitas ibadah hari ini.
                 const ActivityDashboardCard(),
                 const SizedBox(height: 16),
-                // Iklan di akhir halaman, setelah seluruh isi kalender dan
-                // ringkasan. Di tengah halaman, banner akan merusak
                 // keselarasan grid kalender.
-                const BannerIklan(),
               ],
             ),
           ),

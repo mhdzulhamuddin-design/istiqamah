@@ -5,8 +5,8 @@ Versi: 2.4
 
 Perubahan dari versi 2.3: fitur Masjid Terdekat dan izin GPS sudah dihapus;
 sinkronisasi cloud sekarang hanya untuk tanggal check-in dan jumlah bintang;
-foto profil yang dipilih pengguna hanya tersimpan lokal; tautan penghapusan akun
-berbasis web sudah tersedia.
+foto profil yang dipilih pengguna hanya tersimpan lokal; iklan AdMob dihapus;
+tautan penghapusan akun berbasis web sudah tersedia.
 
 ---
 
@@ -19,15 +19,7 @@ panduan shalat, tasbih, dan kalender Hijriah.
 Aplikasi ini **tidak memakai pelacak dan tidak mengumpulkan analitik
 penggunaan**.
 
-Aplikasi menampilkan iklan dari Google AdMob:
-
-1. **Iklan banner** di bagian bawah beberapa halaman, dan di atas navigasi
-   bawah pada empat tab utama.
-2. **Iklan pembuka** yang muncul sebelum layar splash setiap kali aplikasi
-   dibuka.
-
-Iklan adalah pelengkap dan tidak pernah memblokasi isi aplikasi. Data yang
-diproses pengumpul iklan dijelaskan di bagian 5.
+Aplikasi **tidak menampilkan iklan** dan tidak memakai SDK periklanan.
 
 Bila Anda memilih masuk, **hanya tanggal check-in dan jumlah bintang** yang
 disimpan di akun Firebase Anda. Tanpa akun, bintang selalu 0 dan check-in tidak
@@ -108,9 +100,7 @@ Aplikasi tidak mengumpulkan:
 Foto yang Anda pilih untuk profil juga tidak dikirim ke server; berkasnya
 hanya ada di perangkat.
 
-Pengecualian untuk iklan: Google AdMob dapat mengumpulkan ID iklan dan
-identitas perangkat sesuai kebijakan Google. Pengguna dapat mematikan iklan
-personalisasi di setelan Android.
+Aplikasi tidak memakai ID iklan atau ID pelacak.
 
 ---
 
@@ -126,7 +116,6 @@ personalisasi di setelan Android.
 | Islamic Network CDN | Permintaan berkas audio | Murottal |
 | MyQuran API | Permintaan daftar doa | Doa online |
 | YouTube / `i.ytimg.com` | Permintaan video dan thumbnail | Kajian |
-| Google AdMob | ID iklan, tipe perangkat, versi OS | Iklan |
 
 Seluruh lalu lintas memakai koneksi terenkripsi (HTTPS). Aturan Firestore
 membatasi akses hanya pada folder UID milik sendiri.
@@ -175,7 +164,7 @@ aktif; pengaturan itu dikendalikan sistem, bukan aplikasi.
 | Layanan latar belakang media | Murottal tetap berbunyi saat aplikasi ditutup |
 | Bangun setelah reboot | Memulihkan jadwal notifikasi |
 | Getaran | Isyarat saat adzan |
-| Internet | Jadwal shalat, doa, murottal, kajian, akun, dan iklan |
+| Internet | Jadwal shalat, doa, murottal, kajian, dan akun |
 | Kamera | Opsional, hanya untuk foto profil yang tersimpan lokal |
 
 Aplikasi **tidak** meminta izin lokasi, mikrofon, atau kontak.

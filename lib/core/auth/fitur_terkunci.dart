@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -125,10 +125,8 @@ Future<void> _tampilkanDialogMasuk(BuildContext context, String fitur) {
   );
 }
 
-/// Banner tipis di bagian atas halaman terkunci.
 ///
 /// Halaman yang datanya masih bisa dibaca perlu penjelasan kenapa tombolnya
-/// tidak bekerja. Tanpa banner, tombol yang diam-diam tidak dipakai membuat
 /// pengguna mengira aplikasinya rusak.
 class BannerButuhAkun extends StatelessWidget {
   const BannerButuhAkun({
