@@ -14,7 +14,7 @@ class AppIconAssets {
   static const tasbih = 'assets/icons/ic_tasbih.png';
   static const arahKiblat = 'assets/icons/ic_arah_kiblat.png';
   static const calendar = 'assets/icons/ic_calendar.png';
-  static const panduanShalat = 'assets/icons/ic_panduan_shalat.png';
+  static const panduanShalat = 'assets/icons/ic_tuntunan_shalat.png';
   static const semua = 'assets/icons/ic_semua.png';
   static const bookmark = 'assets/icons/ic_bookmark.png';
   static const istiqamah = 'assets/icons/ic_istiqamah.png';
