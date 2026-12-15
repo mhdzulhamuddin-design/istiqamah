@@ -128,6 +128,7 @@
         <!-- Widget shalat & streak Istiqamah. -->
         <receiver
             android:name="app.istiqamah.app.WidgetShalatProvider"
+            android:label="@string/widget_shalat_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -139,6 +140,7 @@
         <!-- Ringkasan ibadah hari ini: shalat, Al-Qur'an, dzikir, murottal. -->
         <receiver
             android:name="app.istiqamah.app.WidgetIbadahProvider"
+            android:label="@string/widget_ibadah_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
