@@ -128,7 +128,7 @@ const Map<String, String> terjemahanInggris = <String, String>{
   'Pilih kategori': 'Choose a category',
   'Isi masukan': 'Feedback content',
   'Tidak ada aplikasi email': 'No email app',
-  'Terakhir diperbarui: versi 1.1.0': 'Last updated: version 1.1.0',
+  'Terakhir diperbarui: versi 1.0.0': 'Last updated: version 1.0.0',
   'Agenda Hijriah Terdekat': 'Upcoming Hijri Event',
 
   // Tombol & pesan umum

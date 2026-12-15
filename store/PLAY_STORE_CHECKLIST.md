@@ -8,7 +8,7 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 |---|---|
 | Keaslian aplikasi & fitur utama | Siap |
 | Signing rilis (`key.properties` + `istiqamah-upload.jks`) | Siap |
-| Versi `1.1.0+3` (`versionCode = 3`) | Siap, naikkan tiap upload |
+| Versi `1.0.0+4` (`versionCode = 4`) | Siap, naikkan tiap upload |
 | Ikon 512, feature graphic 1024×500, 6 screenshot | Siap secara berkas |
 | Kebijakan privasi HTML/Markdown | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/privacy/` |
 | Jawaban Data Safety | Siap: `store/data_safety_answers.md` (ditulis ulang sesuai kode) |
@@ -70,10 +70,10 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 - Screenshot sudah di-refresh dari golden test terbaru lewat
   `python tool/refresh_screenshots.py` — tidak ada lagi Masjid Terdekat/grup
   Bantuan.
-- Teks "Apa yang baru" untuk versi `1.1.0` ada di `store/whats_new.txt`.
+- Teks "Apa yang baru" untuk versi `1.0.0` ada di `store/whats_new.txt`.
 - **Play App Signing**: prosedur, alias, dan backup ada di `store/signing.md`
   (enrollment tetap dilakukan di Play Console).
-- `versionCode` sudah naik ke `3`; naikkan lagi tiap unggahan (`+3` → `+4`).
+- `versionCode` sudah naik ke `4`; naikkan lagi tiap unggahan (`+4` → `+4`).
 - Uji lewat **Internal testing track** mengikuti
   `store/internal_testing_checklist.md` sebelum produksi.
 

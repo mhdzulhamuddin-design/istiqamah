@@ -24,7 +24,7 @@ di-upload ke Play.
    ```powershell
    flutter build appbundle --release --no-pub -PadmobAppId=ca-app-pub-XXXX~YYYY
    ```
-6. Versi saat ini `1.1.0+3` (`versionCode = 3`). Naikkan `+3` menjadi `+4`
+6. Versi saat ini `1.0.0+4` (`versionCode = 4`). Naikkan `+4` menjadi `+4`
    untuk setiap unggahan baru.
 
 ## Backup

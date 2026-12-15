@@ -1,7 +1,7 @@
 name: quranku
 description: Aplikasi Al-Qur'an offline-first.
 publish_to: 'none'
-version: 1.1.0+3
+version: 1.0.0+4
 environment:
   sdk: '>=3.3.0 <4.0.0'
 

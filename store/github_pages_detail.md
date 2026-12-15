@@ -90,7 +90,7 @@ git restore --staged nama_file
 
 ## Langkah 4 — Commit & push
 ```powershell
-git commit -m "Initial release 1.1.0 - Play Store assets and docs"
+git commit -m "Initial release 1.0.0 - Play Store assets and docs"
 git push -u origin main
 ```
 

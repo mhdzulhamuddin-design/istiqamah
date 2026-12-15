@@ -50,7 +50,7 @@ android {
         minSdk = 23
         targetSdk = 36
 
-        // Sumber kebenaran versi ada di pubspec.yaml (`version: 1.1.0+3`).
+        // Sumber kebenaran versi ada di pubspec.yaml (`version: 1.0.0+4`).
         // Flutter Gradle Plugin menerjemahkannya jadi versionCode/versionName,
         // jadi cukup naikkan angka di pubspec saat rilis berikutnya.
         versionCode = flutter.versionCode

@@ -5,12 +5,12 @@ Dokumen ini dipakai setelah AAB siap diunggah ke Play Console.
 ## Menyiapkan track
 1. Play Console → **Testing → Internal testing → Create new release**.
 2. Upload AAB dari `build\app\outputs\bundle\release\app-release.aab`.
-3. Isi **Release name**: `1.1.0 (3)` dan teks dari `store/whats_new.txt`.
+3. Isi **Release name**: `1.0.0 (4)` dan teks dari `store/whats_new.txt`.
 4. Simpan → **Review release** → **Start rollout to Internal testing**.
 5. Tambahkan email tester, lalu bagikan tautan undangan.
 
 ## Sebelum upload
-- [ ] `versionCode` sudah naik (`1.1.0+3` / `3`) dan belum pernah dipakai.
+- [ ] `versionCode` sudah naik (`1.0.0+4` / `3`) dan belum pernah dipakai.
 - [ ] AAB dibangun tanpa AdMob (`flutter build appbundle --release --no-pub`).
 - [ ] Aturan Firestore & Storage sudah terbit (`firebase deploy ...`).
 - [ ] URL kebijakan privasi dan penghapusan akun sudah aktif dan bisa dibuka.

@@ -1,4 +1,4 @@
-Versi 1.1.0
+Versi 1.0.0
 
 • Check-in harian dan bintang kini tersimpan per akun Firebase — tanpa login, bintang 0 dan check-in tidak tersedia.
 • Kalender Hijriah menampilkan keterangan tanggal, peristiwa Hijriah, dan penanda check-in di setiap tanggal.
