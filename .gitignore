@@ -19,3 +19,7 @@ android/key.properties
 test/.sementara_*
 test/.tmp_*
 test/golden/
+
+
+# Artefak kegagalan golden test (bukan sumber).
+test/failures/
