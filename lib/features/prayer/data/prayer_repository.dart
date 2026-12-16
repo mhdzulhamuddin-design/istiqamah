@@ -160,6 +160,37 @@ class PrayerRepository {
     return result;
   }
 
+  /// Jumlah sholat selesai per hari dalam minggu berjalan (Senin..Minggu).
+  ///
+  /// Hari yang belum terlewat diberi total 0 supaya batangnya tidak tampak
+  /// "gagal" padahal waktunya belum tiba.
+  Future<List<DayProgress>> weeklyBars() async {
+    final now = DateTime.now();
+    final hariIni = DateTime(now.year, now.month, now.day);
+    final senin = hariIni.subtract(Duration(days: hariIni.weekday - 1));
+    final logs = await _datasource.logsInRange(
+      formatDate(senin),
+      formatDate(hariIni),
+    );
+
+    final selesaiPerHari = <String, int>{};
+    for (final log in logs) {
+      if (log.isDone) {
+        selesaiPerHari[log.date] = (selesaiPerHari[log.date] ?? 0) + 1;
+      }
+    }
+
+    return List.generate(7, (i) {
+      final tanggal = DateTime(senin.year, senin.month, senin.day + i);
+      final sudahLewat = !tanggal.isAfter(hariIni);
+      return DayProgress(
+        date: formatDate(tanggal),
+        completed: sudahLewat ? (selesaiPerHari[formatDate(tanggal)] ?? 0) : 0,
+        total: sudahLewat ? PrayerNames.total : 0,
+      );
+    });
+  }
+
   /// Statistik hari ini, minggu ini, dan bulan ini.
   Future<PrayerStatistics> statistics() async {
     final now = DateTime.now();

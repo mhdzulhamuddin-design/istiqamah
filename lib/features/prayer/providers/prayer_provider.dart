@@ -168,6 +168,8 @@ class PrayerProvider extends ChangeNotifier {
       _repository.history(from: from, to: to);
 
   Future<PrayerStatistics> statistics() => _repository.statistics();
+
+  Future<List<DayProgress>> weeklyBars() => _repository.weeklyBars();
 }
 
 /// Instance global agar halaman mana pun bisa mendengarkan perubahan.

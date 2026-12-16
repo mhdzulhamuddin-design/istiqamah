@@ -22,6 +22,7 @@ class PrayerStatisticsPage extends StatefulWidget {
 
 class _PrayerStatisticsPageState extends State<PrayerStatisticsPage> {
   PrayerStatistics? _stats;
+  List<DayProgress> _bars = [];
   bool _loading = true;
 
   @override
@@ -31,10 +32,14 @@ class _PrayerStatisticsPageState extends State<PrayerStatisticsPage> {
   }
 
   Future<void> _load() async {
-    final s = await prayerProvider.statistics();
+    final hasil = await Future.wait([
+      prayerProvider.statistics(),
+      prayerProvider.weeklyBars(),
+    ]);
     if (!mounted) return;
     setState(() {
-      _stats = s;
+      _stats = hasil[0] as PrayerStatistics;
+      _bars = hasil[1] as List<DayProgress>;
       _loading = false;
     });
   }
@@ -81,6 +86,13 @@ class _PrayerStatisticsPageState extends State<PrayerStatisticsPage> {
                           ),
                           children: [
                             _buildHeroCard(context),
+                            const SizedBox(height: 20),
+                            const SectionTitle(
+                              'Grafik Sholat Mingguan',
+                              subtitle: 'Jumlah sholat yang ditandai per hari',
+                            ),
+                            const SizedBox(height: 10),
+                            _buildWeeklyBars(context),
                             const SizedBox(height: 20),
                             const SectionTitle(
                               'Ringkasan Periode',
@@ -245,6 +257,154 @@ class _PrayerStatisticsPageState extends State<PrayerStatisticsPage> {
               height: 1.4,
               color: Colors.white.withValues(alpha: 0.72),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Batang sholat per hari dalam minggu berjalan.
+  Widget _buildWeeklyBars(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    const hari = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+    final indeksHariIni = DateTime.now().weekday - 1;
+    final totalSelesai = _bars.fold<int>(0, (n, s) => n + s.completed);
+    const tinggiMaks = 118.0;
+
+    return ModernCard(
+      radius: 22,
+      padding: const EdgeInsets.fromLTRB(14, 16, 14, 13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.primary
+                      .withValues(alpha: isDark ? 0.20 : 0.10),
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(
+                  Icons.insert_chart_rounded,
+                  size: 19,
+                  color: accentColorOnSurface(context),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  '7 hari terakhir',
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                    color: scheme.onSurface,
+                  ),
+                ),
+              ),
+              Text(
+                '$totalSelesai sholat',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                  color: accentColorOnSurface(context),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 162,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: List.generate(7, (i) {
+                final s = _bars[i];
+                final hariIni = i == indeksHariIni;
+                final tersedia = s.total > 0;
+                final tinggi = !tersedia
+                    ? 4.0
+                    : (s.completed == 0
+                        ? 8.0
+                        : tinggiMaks * s.fraction);
+                final warna = !tersedia
+                    ? scheme.surfaceContainerHighest
+                    : hariIni
+                        ? AppColors.gold
+                        : AppColors.primary;
+
+                return Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        tersedia ? '${s.completed}' : '-',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          color: hariIni
+                              ? (isDark ? AppColors.goldLight : AppColors.goldTua)
+                              : mutedTextColor(context),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      ClipRRect(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(9),
+                          bottom: Radius.circular(4),
+                        ),
+                        child: Container(
+                          width: double.infinity,
+                          height: tinggi,
+                          decoration: BoxDecoration(
+                            color: warna,
+                            gradient: tersedia
+                                ? LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      warna,
+                                      warna.withValues(alpha: 0.62),
+                                    ],
+                                  )
+                                : null,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        hari[i],
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: hariIni ? FontWeight.w800 : FontWeight.w600,
+                          color: hariIni
+                              ? accentColorOnSurface(context)
+                              : mutedTextColor(context),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Divider(height: 1, color: scheme.outlineVariant.withValues(alpha: 0.5)),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Text(
+                'Senin - Minggu',
+                style: TextStyle(fontSize: 10.5, color: mutedTextColor(context)),
+              ),
+              const Spacer(),
+              Text(
+                'Maks. 5 sholat / hari',
+                style: TextStyle(fontSize: 10.5, color: mutedTextColor(context)),
+              ),
+            ],
           ),
         ],
       ),
