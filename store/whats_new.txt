@@ -4,6 +4,7 @@ Versi 1.0.0
 • Kalender Hijriah menampilkan keterangan tanggal, peristiwa Hijriah, dan penanda check-in di setiap tanggal.
 • Widget baru "Ibadah Hari Ini": ringkasan shalat, Al-Qur'an, dzikir, dan murottal di layar utama.
 • Tampilan kartu dan ikon diperbarui agar lebih modern, dengan tema gelap sebagai tema utama.
+• Akses cepat "Tuntunan Shalat" ditambahkan di Beranda.
 • Halaman Arah Kiblat kini menampilkan ikon Ka'bah pada kompas dan kartu informasi.
 • Notifikasi konfirmasi otomatis 60 menit setelah waktu sholat: "Apakah kamu sudah sholat?" dengan tombol tandai selesai.
 • Statistik Sholat kini menampilkan grafik batang mingguan yang lebih modern.

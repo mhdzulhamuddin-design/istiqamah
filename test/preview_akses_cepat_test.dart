@@ -27,6 +27,7 @@ void main() {
     'Kalender',
     'Kiblat',
     'Panduan',
+    'Tuntunan',
     'Semua',
   ];
 

@@ -683,7 +683,7 @@ class _HomePageState extends ConsumerState<HomePage>
       zonaWaktu: _zonaWaktu(_locationLng),
       onTapSholat: _bukaJadwalSholat,
       onTapLokasi: _bukaLokasi,
-      // Isi kartu mengikuti akses cepat Beranda: delapan fitur dalam grid
+      // Isi kartu mengikuti akses cepat Beranda: sembilan fitur dalam grid
       // 4 kolom, sumber datanya tetap QuickActions.all.
       aksiWidget: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

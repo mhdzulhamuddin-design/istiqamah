@@ -202,7 +202,7 @@ class AppFeatures {
     AppFeature(
       icon: Icons.book_rounded,
       iconAsset: AppIconAssets.tuntunanShalat,
-      title: 'Tuntunan Shalat Lengkap',
+      title: 'Tuntunan Shalat',
       subtitle: 'Buku panduan shalat lengkap dalam bentuk PDF',
       route: '/tuntunan-shalat',
       group: FeatureGroup.ibadah,
