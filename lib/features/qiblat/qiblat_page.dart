@@ -134,6 +134,16 @@ class _QiblatPageState extends State<QiblatPage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primary = accentColorOnSurface(context);
 
+    // Ikon Ka'bah diletakkan di tepi kompas mengikuti arah kiblat, bukan di
+    // tengah. Alignment memakai koordinat -1..1 relatif terhadap setengah
+    // ukuran kompas, jadi 0,78 menjaga ikon tetap di dalam garis luar.
+    final rad = qiblatOnDial * math.pi / 180;
+    const jarakTepi = 0.78;
+    final penempatanKabah = Alignment(
+      math.sin(rad) * jarakTepi,
+      -math.cos(rad) * jarakTepi,
+    );
+
     return Container(
       width: dial,
       height: dial,
@@ -184,14 +194,14 @@ class _QiblatPageState extends State<QiblatPage> {
           _buildDirectionLabel('E', 90),
           _buildDirectionLabel('S', 180),
           _buildDirectionLabel('W', 270),
-          // Qiblat indicator.
-          Transform.rotate(
-            angle: qiblatOnDial * math.pi / 180,
+          // Penanda kiblat di tepi dial, ikon tetap tegak.
+          Align(
+            alignment: penempatanKabah,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     shape: BoxShape.circle,
@@ -199,22 +209,22 @@ class _QiblatPageState extends State<QiblatPage> {
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.gold.withValues(alpha: 0.45),
-                        blurRadius: 18,
+                        blurRadius: 16,
                         spreadRadius: 2,
                       ),
                     ],
                   ),
                   child: Image.asset(
                     AppIconAssets.kabah,
-                    width: 42,
-                    height: 42,
+                    width: 38,
+                    height: 38,
                     fit: BoxFit.contain,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(AppRadius.sm),
@@ -229,7 +239,7 @@ class _QiblatPageState extends State<QiblatPage> {
                     'KIBLAT',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 12,
+                      fontSize: 11,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1,
                     ),
