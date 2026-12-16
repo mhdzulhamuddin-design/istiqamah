@@ -275,6 +275,40 @@ class _PrayerReminderSettingsPageState
                           ],
                         ),
                       ),
+                      const SizedBox(height: 10),
+                      ModernCard(
+                        radius: 18,
+                        padding: const EdgeInsets.all(14),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 36,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                color: AppColors.gold.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(11),
+                              ),
+                              child: const Icon(
+                                Icons.quiz_rounded,
+                                size: 19,
+                                color: AppColors.goldTua,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            const Expanded(
+                              child: Text(
+                                'Konfirmasi otomatis 60 menit setelah waktu '
+                                    'sholat: "Apakah kamu sudah sholat?"',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.4,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: 20),
                       const SectionTitle(
                         'Per Sholat',

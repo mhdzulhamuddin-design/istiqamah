@@ -155,6 +155,37 @@ class PrayerNotificationService {
     ),
   );
 
+  /// Konfirmasi sholat: 60 menit setelah waktu sholat, menanyakan apakah
+  /// sholat sudah ditunaikan. ID 700..704 sengaja jauh dari adzan (1..5),
+  /// pengingat (500..519), tunda (1000+), dan ayat (2000+).
+  static const String checkInChannelId = 'prayer_checkin_v1';
+  static const int _checkInIdBase = 700;
+  static const int _checkInDelayMinutes = 60;
+
+  static final NotificationDetails _checkInDetails = NotificationDetails(
+    android: AndroidNotificationDetails(
+      checkInChannelId,
+      'Konfirmasi Sholat',
+      channelDescription:
+          'Pertanyaan apakah sholat sudah ditunaikan, 60 menit setelah waktu',
+      importance: Importance.high,
+      priority: Priority.high,
+      fullScreenIntent: false,
+      playSound: true,
+      enableVibration: true,
+      vibrationPattern: Int64List.fromList([0, 300, 100, 300]),
+      icon: '@mipmap/ic_launcher',
+      actions: <AndroidNotificationAction>[
+        AndroidNotificationAction(
+          'mark_done',
+          'Sudah, Tandai',
+          showsUserInterface: true,
+          cancelNotification: true,
+        ),
+      ],
+    ),
+  );
+
   /// Zona yang dipakai Aladhan untuk lokasi terpilih. Disimpan supaya
   /// penjadwal tidak perlu menebak dari zona waktu perangkat.
   static const String _kunciZona = 'prayer_timezone';
@@ -267,6 +298,16 @@ class PrayerNotificationService {
         importance: Importance.high,
         playSound: true,
         audioAttributesUsage: AudioAttributesUsage.alarm,
+        enableVibration: true,
+        showBadge: true,
+      ));
+      await android?.createNotificationChannel(const AndroidNotificationChannel(
+        checkInChannelId,
+        'Konfirmasi Sholat',
+        description:
+            'Pertanyaan apakah sholat sudah ditunaikan, 60 menit setelah waktu',
+        importance: Importance.high,
+        playSound: true,
         enableVibration: true,
         showBadge: true,
       ));
@@ -552,6 +593,7 @@ class PrayerNotificationService {
     // lebih dulu, jalur "pengingat dimatikan" akan keluar tanpa membatalkan
     // apa pun sehingga notifikasi lama tetap berjalan.
     await cancelReminders();
+    await cancelPrayerCheckIns();
 
     final enabled = prefs.getBool('prayer_notifications') ?? false;
     if (!enabled || times.isEmpty) return;
@@ -612,7 +654,53 @@ class PrayerNotificationService {
         dijadwalkan++;
       }
     }
+    await schedulePrayerCheckIns(times);
     debugPrint('Pengingat selesai dijadwalkan: $dijadwalkan notifikasi');
+  }
+
+  /// Jadwalkan konfirmasi "sudah sholat?" tepat 60 menit setelah setiap
+  /// waktu sholat. Berjalan bersama pengingat biasa tetapi memakai channel
+  /// dan ID sendiri agar bisa dibedakan pengguna di pengaturan notifikasi.
+  static Future<void> schedulePrayerCheckIns(Map<String, String> times) async {
+    await cancelPrayerCheckIns();
+    if (times.isEmpty) return;
+
+    final prefs = await SharedPreferences.getInstance();
+    if (!(prefs.getBool('prayer_notifications') ?? false)) return;
+    await init();
+
+    var id = _checkInIdBase;
+    for (final name in PrayerNames.all) {
+      if (!(prefs.getBool('remind_prayer_$name') ?? true)) continue;
+      final m = RegExp(r'(\d{1,2}):(\d{2})').firstMatch(times[name] ?? '');
+      if (m == null) continue;
+      final jam = int.tryParse(m.group(1)!);
+      final menit = int.tryParse(m.group(2)!);
+      if (jam == null || menit == null || jam > 23 || menit > 59) {
+        debugPrint('Konfirmasi $name dilewati: jam tidak valid "${times[name]}"');
+        continue;
+      }
+      final hari = DateTime.now();
+      final waktuSholat = DateTime(hari.year, hari.month, hari.day, jam, menit);
+      await _schedule(
+        id++,
+        'Sudah sholat $name?',
+        '$_checkInDelayMinutes menit telah berlalu sejak waktu sholat $name. '
+            'Apakah kamu sudah sholat?',
+        waktuSholat.add(const Duration(minutes: _checkInDelayMinutes)),
+        _checkInDetails,
+        repeatDaily: true,
+        payload: 'checkin|$name',
+      );
+    }
+  }
+
+  /// Batalkan kelima notifikasi konfirmasi harian.
+  static Future<void> cancelPrayerCheckIns() async {
+    await init();
+    for (var i = 0; i < PrayerNames.total; i++) {
+      await _plugin.cancel(_checkInIdBase + i);
+    }
   }
 
   /// Batalkan semua notifikasi (saat pengguna mematikan notifikasi shalat).
@@ -646,6 +734,7 @@ class PrayerNotificationService {
   static Future<void> cancelAllPrayerNotifications() async {
     await cancelAdzan();
     await cancelReminders();
+    await cancelPrayerCheckIns();
   }
 
   /// Terapkan ulang semua penjadwalan dari preferensi & cache terakhir.
@@ -687,6 +776,7 @@ class PrayerNotificationService {
       // Wajib: tanpa ini pengingat lama yang sudah terjadwal tidak pernah
       // dibatalkan, sehingga notifikasi tetap muncul setelah dimatikan.
       await cancelReminders();
+      await cancelPrayerCheckIns();
     }
   }
 
