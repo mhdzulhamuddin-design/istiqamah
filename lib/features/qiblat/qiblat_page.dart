@@ -191,24 +191,24 @@ class _QiblatPageState extends State<QiblatPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [AppColors.primary, AppColors.primaryDark],
-                    ),
-                    borderRadius: BorderRadius.circular(50),
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.gold, width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.4),
-                        blurRadius: 15,
+                        color: AppColors.gold.withValues(alpha: 0.45),
+                        blurRadius: 18,
                         spreadRadius: 2,
                       ),
                     ],
                   ),
-                  child: const Icon(
-                    Icons.navigation_rounded,
-                    color: Colors.white,
-                    size: 32,
+                  child: Image.asset(
+                    AppIconAssets.kabah,
+                    width: 42,
+                    height: 42,
+                    fit: BoxFit.contain,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -272,10 +272,11 @@ class _QiblatPageState extends State<QiblatPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.explore_rounded,
-                color: accentColorOnSurface(context),
-                size: 24,
+              Image.asset(
+                AppIconAssets.kabah,
+                width: 26,
+                height: 26,
+                fit: BoxFit.contain,
               ),
               const SizedBox(width: 10),
               Text(

@@ -13,6 +13,7 @@ class AppIconAssets {
   static const doa = 'assets/icons/ic_doa.png';
   static const tasbih = 'assets/icons/ic_tasbih.png';
   static const arahKiblat = 'assets/icons/ic_arah_kiblat.png';
+  static const kabah = 'assets/icons/ic_kabah.png';
   static const calendar = 'assets/icons/ic_calendar.png';
   static const panduanShalat = 'assets/icons/ic_panduan_shalat.png';
   /// Ikon buku "Tuntunan Shalat Lengkap" (dokumen PDF dari pengguna).
