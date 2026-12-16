@@ -9,16 +9,16 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Keaslian aplikasi & fitur utama | Siap |
 | Signing rilis (`key.properties` + `istiqamah-upload.jks`) | Siap |
 | Versi `1.0.0+4` (`versionCode = 4`) | Siap, naikkan tiap upload |
-| Ikon 512, feature graphic 1024×500, 6 screenshot | Siap secara berkas |
+| Ikon 512, feature graphic 1024×500, 6 screenshot | Siap; screenshot di-refresh 16 Des 2026 |
 | Kebijakan privasi HTML/Markdown | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/privacy/` |
 | Jawaban Data Safety | Siap: `store/data_safety_answers.md` (ditulis ulang sesuai kode) |
 | Justifikasi izin | Siap: `store/justifikasi_izin.md` (ditulis ulang) |
 | Target SDK | **Siap: 36** (compileSdk & targetSdk sudah dinaikkan) |
-| Format unggahan | **Perlu AAB**, bukan APK |
+| Format unggahan | **Siap**: AAB `app-release.aab` 62,7 MB, versionCode 4, signed upload key |
 | Iklan / AdMob | **Dihapus**: tidak ada SDK iklan, tidak perlu ID AdMob |
 | Aturan Firestore | **Terbit** (14 Des 2026); akses tanpa auth ditolak 403. Storage dihapus, tetap Spark |
 | Penghapusan akun via web | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/hapus-akun/` |
-| Dukungan 16 KB page size | Siap: `store/16kb_check.md`, 0 library arm64 bermasalah |
+| Dukungan 16 KB page size | Siap: 9 library arm64 (termasuk PDFium) lolos; `store/16kb_check.md` |
 
 ---
 
