@@ -130,138 +130,88 @@ class _QiblatPageState extends State<QiblatPage> {
   }
 
   Widget _buildCompass(BuildContext context, double qiblatOnDial) {
-    final dial = math.min(300.0, MediaQuery.sizeOf(context).width - 64);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primary = accentColorOnSurface(context);
+    final dial = math.min(320.0, MediaQuery.sizeOf(context).width - 48);
+    final gold = Theme.of(context).brightness == Brightness.dark
+        ? AppColors.goldLight
+        : AppColors.goldTua;
+    final heading = _heading ?? 0;
 
-    // Ikon Ka'bah diletakkan di tepi kompas mengikuti arah kiblat, bukan di
-    // tengah. Alignment memakai koordinat -1..1 relatif terhadap setengah
-    // ukuran kompas, jadi 0,78 menjaga ikon tetap di dalam garis luar.
-    final rad = qiblatOnDial * math.pi / 180;
-    const jarakTepi = 0.78;
-    final penempatanKabah = Alignment(
-      math.sin(rad) * jarakTepi,
-      -math.cos(rad) * jarakTepi,
-    );
+    Widget titik(String label, Alignment pos) => Align(
+          alignment: pos,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+              color: gold,
+            ),
+          ),
+        );
 
-    return Container(
+    return SizedBox(
       width: dial,
       height: dial,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            AppColors.primary.withValues(alpha: isDark ? 0.20 : 0.10),
-            Colors.transparent,
-          ],
-        ),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: isDark ? 0.50 : 0.30),
-          width: 2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: isDark ? 0.22 : 0.10),
-            blurRadius: 30,
-            spreadRadius: 5,
-          ),
-        ],
-      ),
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Degree markers.
-          ...List.generate(36, (i) {
-            final angle = i * 10.0;
-            final isMain = i % 9 == 0;
-            return Transform.rotate(
-              angle: angle * math.pi / 180,
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Container(
-                  width: isMain ? 3 : 1,
-                  height: isMain ? 20 : 10,
-                  margin: const EdgeInsets.only(top: 10),
-                  decoration: BoxDecoration(
-                    color: isMain ? primary : mutedTextColor(context),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-            );
-          }),
-          _buildDirectionLabel('N', 0),
-          _buildDirectionLabel('E', 90),
-          _buildDirectionLabel('S', 180),
-          _buildDirectionLabel('W', 270),
-          // Penanda kiblat di tepi dial, ikon tetap tegak.
+          CustomPaint(
+            size: Size.square(dial),
+            painter: _QiblaCompassPainter(qiblatOnDial, gold),
+          ),
+          titik('N', const Alignment(0, -0.60)),
+          titik('E', const Alignment(0.60, 0)),
+          titik('S', const Alignment(0, 0.60)),
+          titik('W', const Alignment(-0.60, 0)),
+          // Ka'bah di puncak kompas, mengikuti referensi.
           Align(
-            alignment: penempatanKabah,
+            alignment: const Alignment(0, -0.90),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.gold, width: 2),
+                    border: Border.all(color: gold, width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.gold.withValues(alpha: 0.45),
+                        color: gold.withValues(alpha: 0.4),
                         blurRadius: 16,
-                        spreadRadius: 2,
                       ),
                     ],
                   ),
                   child: Image.asset(
                     AppIconAssets.kabah,
-                    width: 38,
-                    height: 38,
+                    width: 48,
+                    height: 48,
                     fit: BoxFit.contain,
                   ),
                 ),
-                const SizedBox(height: 6),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                      ),
-                    ],
-                  ),
-                  child: const Text(
-                    'KIBLAT',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1,
-                    ),
+                const SizedBox(height: 2),
+                Text(
+                  'QIBLA',
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.6,
                   ),
                 ),
               ],
             ),
           ),
-          // Center dot.
-          Container(
-            width: 16,
-            height: 16,
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 3),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.3),
-                  blurRadius: 10,
-                ),
-              ],
+          Align(
+            alignment: const Alignment(0, 0.84),
+            child: Text(
+              'KIBLAT ${heading.toStringAsFixed(0)}°  '
+              '${_qiblatDirection.toStringAsFixed(0)}° QIBLA',
+              style: TextStyle(
+                color: gold,
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.6,
+              ),
             ),
           ),
         ],
@@ -407,25 +357,6 @@ class _QiblatPageState extends State<QiblatPage> {
     );
   }
 
-  Widget _buildDirectionLabel(String label, double angle) {
-    return Transform.rotate(
-      angle: angle * math.pi / 180,
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 20),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primary.withValues(alpha: 0.7),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   Widget _buildError(String message) => ListView(
         padding: const EdgeInsets.all(24),
@@ -471,4 +402,140 @@ class _QiblatPageState extends State<QiblatPage> {
             ),
         ],
       );
+}
+
+
+/// Pelukis kompas kiblat: cincin emas, pola geometris, garis derajat,
+/// jarum emas yang menunjuk kiblat, dan ornamen tengah.
+class _QiblaCompassPainter extends CustomPainter {
+  const _QiblaCompassPainter(this.qiblatOnDial, this.gold);
+
+  final double qiblatOnDial;
+  final Color gold;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.width / 2 - 8;
+    final hijauTua = const Color(0xFF0C352B);
+    final hijauMuda = const Color(0xFF176B56);
+
+    // Bidang kompas dengan gradasi radial.
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [hijauMuda, hijauTua],
+          stops: const [0.0, 1.0],
+        ).createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+
+    // Dua cincin emas.
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = gold
+        ..strokeWidth = 5,
+    );
+    canvas.drawCircle(
+      c,
+      r - 9,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = gold.withValues(alpha: 0.55)
+        ..strokeWidth = 1.4,
+    );
+
+    // Pola geometris di cincin luar.
+    final pola = Paint()
+      ..style = PaintingStyle.stroke
+      ..color = gold.withValues(alpha: 0.24)
+      ..strokeWidth = 1.2;
+    for (var i = 0; i < 72; i++) {
+      final a = i * math.pi / 36;
+      final p1 = c + Offset(math.cos(a) * (r - 14), math.sin(a) * (r - 14));
+      final p2 = c + Offset(math.cos(a) * (r - 34), math.sin(a) * (r - 34));
+      canvas.drawLine(p1, p2, pola);
+      if (i % 6 == 0) {
+        final p3 =
+            c + Offset(math.cos(a + 0.035) * (r - 24), math.sin(a + 0.035) * (r - 24));
+        final p4 =
+            c + Offset(math.cos(a - 0.035) * (r - 24), math.sin(a - 0.035) * (r - 24));
+        canvas.drawLine(p3, p2, pola);
+        canvas.drawLine(p4, p2, pola);
+      }
+    }
+
+    // Garis derajat utama.
+    final garis = Paint()
+      ..color = gold.withValues(alpha: 0.8)
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 36; i++) {
+      final a = i * math.pi / 18 - math.pi / 2;
+      final panjang = i % 9 == 0 ? 18.0 : 9.0;
+      final p1 = c + Offset(math.cos(a) * (r - 38), math.sin(a) * (r - 38));
+      final p2 =
+          c + Offset(math.cos(a) * (r - 38 - panjang), math.sin(a) * (r - 38 - panjang));
+      canvas.drawLine(p1, p2, garis);
+    }
+
+    // Lingkaran dalam.
+    canvas.drawCircle(
+      c,
+      r * 0.64,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = gold.withValues(alpha: 0.45)
+        ..strokeWidth = 1.4,
+    );
+
+    // Jarum emas menunjuk arah kiblat pada dial.
+    final a = qiblatOnDial * math.pi / 180 - math.pi / 2;
+    final dx = math.cos(a);
+    final dy = math.sin(a);
+    final panjang = r * 0.54;
+    final lebar = r * 0.055;
+    final ujung = c + Offset(dx * panjang, dy * panjang);
+    final ekor = c - Offset(dx * panjang * 0.82, dy * panjang * 0.82);
+    final samping1 = c + Offset(-dy * lebar, dx * lebar);
+    final samping2 = c - Offset(-dy * lebar, dx * lebar);
+
+    final jarum = Path()
+      ..moveTo(ujung.dx, ujung.dy)
+      ..lineTo(samping1.dx, samping1.dy)
+      ..lineTo(ekor.dx, ekor.dy)
+      ..lineTo(samping2.dx, samping2.dy)
+      ..close();
+    canvas.drawPath(
+      jarum,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [gold, gold.withValues(alpha: 0.55)],
+        ).createShader(Rect.fromCircle(center: c, radius: panjang)),
+    );
+
+    // Ornamen tengah.
+    canvas.drawCircle(c, 20, Paint()..color = gold);
+    canvas.drawCircle(c, 13, Paint()..color = hijauTua);
+    final hias = Paint()
+      ..color = gold
+      ..strokeWidth = 1.5;
+    for (var i = 0; i < 8; i++) {
+      final ang = i * math.pi / 4;
+      canvas.drawLine(
+        c,
+        c + Offset(math.cos(ang) * 11, math.sin(ang) * 11),
+        hias,
+      );
+    }
+    canvas.drawCircle(c, 4, Paint()..color = gold);
+  }
+
+  @override
+  bool shouldRepaint(covariant _QiblaCompassPainter old) =>
+      old.qiblatOnDial != qiblatOnDial;
 }
