@@ -24,6 +24,7 @@ import '../features/prayer/presentation/prayer_history_page.dart';
 import '../features/prayer/presentation/prayer_statistics_page.dart';
 import '../features/backup/backup_page.dart';
 import '../features/prayer/presentation/panduan_sholat_page.dart';
+import '../features/prayer/presentation/tuntunan_shalat_page.dart';
 import '../features/prayer/presentation/prayer_reminder_settings_page.dart';
 import '../features/prayer/presentation/adhan_alarm_page.dart';
 import '../features/prayer/location_page.dart';
@@ -127,6 +128,10 @@ class IstiqamahApp extends ConsumerWidget {
         builder: (_, __) => const PrayerReminderSettingsPage()),
     GoRoute(
         path: '/panduan-sholat', builder: (_, __) => const PanduanSholatPage()),
+        GoRoute(
+          path: '/tuntunan-shalat',
+          builder: (_, __) => const TuntunanShalatPage(),
+        ),
     GoRoute(path: '/backup', builder: (_, __) => const BackupPage()),
     GoRoute(path: '/location', builder: (_, __) => const LocationPage()),
     GoRoute(path: '/qiblat', builder: (_, __) => const QiblatPage()),

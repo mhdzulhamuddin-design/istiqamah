@@ -21,6 +21,7 @@ Diperiksa: 13 Desember 2026.
 | Sholat & Ibadah | Istiqamah | `/istiqamah` | Aktif | Streak & target ibadah |
 | Sholat & Ibadah | Pengingat Sholat | `/prayer-reminders` | Aktif | Notifikasi sebelum/sesudah shalat |
 | Sholat & Ibadah | Panduan Sholat | `/panduan-sholat` | Aktif | Wudhu, syarat, tata cara, posisi |
+| Sholat & Ibadah | Tuntunan Shalat Lengkap | `/tuntunan-shalat` | Aktif | Pembaca PDF lokal (buku Risalah Tuntunan Shalat Lengkap) |
 | Sholat & Ibadah | Riwayat Sholat | `/prayer-history` | Aktif | Rekap kehadiran harian/mingguan/bulanan |
 | Sholat & Ibadah | Statistik Sholat | `/prayer-statistics` | Aktif | Grafik & persentase |
 | Sholat & Ibadah | Ubah Lokasi | `/location` | Aktif | Kota/kabupaten Indonesia + koordinat |

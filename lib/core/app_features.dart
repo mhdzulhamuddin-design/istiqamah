@@ -199,6 +199,15 @@ class AppFeatures {
           'rakaat takbir sujud ruku tasyahhud sunnah fardhu witir ikhlas',
     ),
     AppFeature(
+      icon: Icons.book_rounded,
+      iconAsset: AppIconAssets.tuntunanShalat,
+      title: 'Tuntunan Shalat Lengkap',
+      subtitle: 'Buku panduan shalat lengkap dalam bentuk PDF',
+      route: '/tuntunan-shalat',
+      group: FeatureGroup.ibadah,
+      keywords: 'buku risalah tuntunan shalat lengkap pdf panduan fiqih',
+    ),
+    AppFeature(
       icon: Icons.history_toggle_off_rounded,
       iconAsset: AppIconAssets.riwayatSholat,
       title: 'Riwayat Sholat',
