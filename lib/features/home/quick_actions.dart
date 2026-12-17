@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_features.dart';
 
-/// Akses cepat di beranda: sembilan lingkaran ikon, tiga baris empat kolom.
+/// Akses cepat di beranda: delapan lingkaran ikon, dua baris empat kolom.
 class QuickAction {
   const QuickAction(
     this.icon,
@@ -82,15 +82,6 @@ class QuickActions {
       AppFeatures.judulUntukRute('/panduan-sholat', fallback: 'Panduan Sholat'),
       '/panduan-sholat',
       iconAsset: AppIconAssets.panduanShalat,
-    ),
-    QuickAction(
-      Icons.book_rounded,
-      AppFeatures.judulUntukRute(
-        '/tuntunan-shalat',
-        fallback: 'Tuntunan Shalat',
-      ),
-      '/tuntunan-shalat',
-      iconAsset: AppIconAssets.tuntunanShalat,
     ),
     const QuickAction(
       Icons.grid_view_rounded,

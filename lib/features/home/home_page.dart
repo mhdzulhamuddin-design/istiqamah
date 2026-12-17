@@ -22,6 +22,7 @@ import '../../shared/widgets/section_title.dart';
 import '../activity/check_in_card.dart';
 import '../activity/star_service.dart';
 import '../activity/ibadah_hari_ini_card.dart';
+import '../prayer/presentation/widgets/tuntunan_shalat_card.dart';
 import '../notifications/pemberitahuan_service.dart';
 import '../news/kabar_islam_section.dart';
 import '../prayer/models/prayer_log.dart';
@@ -234,6 +235,8 @@ class _HomePageState extends ConsumerState<HomePage>
                       const ContinueReadingCard(),
                       const SizedBox(height: 10),
                       const IbadahHariIniCard(),
+                      const SizedBox(height: 10),
+                      const TuntunanShalatCard(),
                       const SizedBox(height: 18),
                       // Bagian ini menggabungkan Kajian Live dan baris Video
                       // dalam satu widget agar state pemutar tidak terpisah.
@@ -683,7 +686,7 @@ class _HomePageState extends ConsumerState<HomePage>
       zonaWaktu: _zonaWaktu(_locationLng),
       onTapSholat: _bukaJadwalSholat,
       onTapLokasi: _bukaLokasi,
-      // Isi kartu mengikuti akses cepat Beranda: sembilan fitur dalam grid
+      // Isi kartu mengikuti akses cepat Beranda: delapan fitur dalam grid
       // 4 kolom, sumber datanya tetap QuickActions.all.
       aksiWidget: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
