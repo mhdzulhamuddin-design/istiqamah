@@ -14,7 +14,7 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Jawaban Data Safety | Siap: `store/data_safety_answers.md` (ditulis ulang sesuai kode) |
 | Justifikasi izin | Siap: `store/justifikasi_izin.md` (ditulis ulang) |
 | Target SDK | **Siap: 36** (compileSdk & targetSdk sudah dinaikkan) |
-| Format unggahan | **Siap**: AAB `app-release.aab` 62,7 MB, versionCode 4, signed upload key |
+| Format unggahan | **Siap**: AAB `app-release.aab` **48,3 MB** (ARM-only, obfuscated), versionCode 4, signed upload key |
 | Iklan / AdMob | **Dihapus**: tidak ada SDK iklan, tidak perlu ID AdMob |
 | Aturan Firestore | **Terbit** (14 Des 2026); akses tanpa auth ditolak 403. Storage dihapus, tetap Spark |
 | Penghapusan akun via web | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/hapus-akun/` |
