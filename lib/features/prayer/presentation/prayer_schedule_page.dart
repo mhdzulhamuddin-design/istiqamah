@@ -940,7 +940,7 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
               const SizedBox(width: 10),
               const Expanded(
                 child: Text(
-                  'Doa Setelah Shalat Dzuhur',
+                  'Doa Umum Setelah Shalat',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -952,7 +952,16 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
+          Text(
+            'Setelah salam, dibaca: Astaghfirullah 3×, lalu doa berikut.',
+            style: TextStyle(
+              fontSize: 11.5,
+              color: mutedTextColor(context),
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 10),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
@@ -963,22 +972,42 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
                 color: scheme.outlineVariant.withValues(alpha: 0.45),
               ),
             ),
-            child: const Text(
-              'رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ',
-              textDirection: ui.TextDirection.rtl,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 20,
-                height: 1.8,
-                fontWeight: FontWeight.w500,
-                fontFamilyFallback: kFontCadanganArab,
-              ),
+            child: Column(
+              children: const [
+                Text(
+                  'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا '
+                      'الْجَلَالِ وَالْإِكْرَامِ',
+                  textDirection: ui.TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 18,
+                    height: 1.8,
+                    fontWeight: FontWeight.w500,
+                    fontFamilyFallback: kFontCadanganArab,
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ '
+                      'حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+                  textDirection: ui.TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 18,
+                    height: 1.8,
+                    fontWeight: FontWeight.w500,
+                    fontFamilyFallback: kFontCadanganArab,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 10),
           Text(
-            '"Ya Allah, aku berlindung kepada-Mu dari bisikan setan dan aku '
-            'berlindung kepada-Mu ya Tuhan agar mereka tidak mendekatiku."',
+            '"Ya Allah, Engkau adalah keselamatan dan dari-Mu keselamatan. '
+            'Maha berkah Engkau, wahai Tuhan yang memiliki keagungan dan '
+            'kemuliaan. Ya Tuhan kami, berilah kami kebaikan di dunia dan '
+            'kebaikan di akhirat, serta peliharalah kami dari siksa neraka."',
             style: TextStyle(
               fontSize: 12.5,
               color: bodyTextColor(context),
@@ -987,7 +1016,7 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
           ),
           const SizedBox(height: 7),
           Text(
-            '(HR. Muslim No. 2697)',
+            '(HR. Muslim No. 591 • Q.S. Al-Baqarah 2:201)',
             style: TextStyle(
               fontSize: 10.5,
               color: gold,
