@@ -23,3 +23,7 @@ test/golden/
 
 # Artefak kegagalan golden test (bukan sumber).
 test/failures/
+
+
+# Log Flutter.
+flutter_*.log
