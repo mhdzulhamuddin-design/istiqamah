@@ -26,6 +26,7 @@ import '../providers/prayer_provider.dart';
 import '../services/prayer_notification_service.dart';
 import 'adhan_alarm_page.dart';
 import 'widgets/prayer_card.dart';
+import 'widgets/doa_setelah_shalat_card.dart';
 
 /// Halaman Jadwal Shalat + fitur Tandai Sudah Sholat (Prayer Tracker).
 ///
@@ -506,7 +507,7 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
                 subtitle: 'Dibaca setelah menunaikan shalat fardhu',
               ),
               const SizedBox(height: 10),
-              _buildDoaCard(context),
+              const DoaSetelahShalatCard(),
               const SizedBox(height: 16),
             ],
           ),
@@ -901,126 +902,6 @@ class _PrayerSchedulePageState extends ConsumerState<PrayerSchedulePage>
               label: 'Atur pengingat & per-sholat',
               icon: Icons.tune_rounded,
               onTap: () => context.push('/prayer-reminders'),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDoaCard(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final gold = isDark ? AppColors.goldLight : AppColors.goldTua;
-
-    return ModernCard(
-      radius: 20,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.gold.withValues(alpha: 0.22),
-                  ),
-                ),
-                child: Icon(
-                  Icons.auto_stories_rounded,
-                  color: gold,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 10),
-              const Expanded(
-                child: Text(
-                  'Doa Umum Setelah Shalat',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14.5,
-                    letterSpacing: -0.15,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Setelah salam, dibaca: Astaghfirullah 3×, lalu doa berikut.',
-            style: TextStyle(
-              fontSize: 11.5,
-              color: mutedTextColor(context),
-              height: 1.4,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-            decoration: BoxDecoration(
-              color: scheme.surfaceContainerHighest.withValues(alpha: 0.42),
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              border: Border.all(
-                color: scheme.outlineVariant.withValues(alpha: 0.45),
-              ),
-            ),
-            child: Column(
-              children: const [
-                Text(
-                  'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا '
-                      'الْجَلَالِ وَالْإِكْرَامِ',
-                  textDirection: ui.TextDirection.rtl,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 18,
-                    height: 1.8,
-                    fontWeight: FontWeight.w500,
-                    fontFamilyFallback: kFontCadanganArab,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ '
-                      'حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-                  textDirection: ui.TextDirection.rtl,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 18,
-                    height: 1.8,
-                    fontWeight: FontWeight.w500,
-                    fontFamilyFallback: kFontCadanganArab,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            '"Ya Allah, Engkau adalah keselamatan dan dari-Mu keselamatan. '
-            'Maha berkah Engkau, wahai Tuhan yang memiliki keagungan dan '
-            'kemuliaan. Ya Tuhan kami, berilah kami kebaikan di dunia dan '
-            'kebaikan di akhirat, serta peliharalah kami dari siksa neraka."',
-            style: TextStyle(
-              fontSize: 12.5,
-              color: bodyTextColor(context),
-              height: 1.55,
-            ),
-          ),
-          const SizedBox(height: 7),
-          Text(
-            '(HR. Muslim No. 591 • Q.S. Al-Baqarah 2:201)',
-            style: TextStyle(
-              fontSize: 10.5,
-              color: gold,
-              fontWeight: FontWeight.w700,
             ),
           ),
         ],
