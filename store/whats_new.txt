@@ -4,6 +4,7 @@ Versi 1.0.0
 • Kalender Hijriah menampilkan keterangan tanggal, peristiwa Hijriah, dan penanda check-in di setiap tanggal.
 • Widget baru "Ibadah Hari Ini": ringkasan shalat, Al-Qur'an, dzikir, dan murottal di layar utama.
 • Tampilan kartu dan ikon diperbarui agar lebih modern, dengan tema gelap sebagai tema utama.
+• Seluruh ikon fitur diperbarui dengan desain baru yang seragam dan lebih modern.
 • Doa di halaman Jadwal Shalat diganti dengan rangkaian doa usai shalat fardhu lengkap sesuai referensi NU Online (bisa dibuka/ditutup).
 • Kartu khusus "Tuntunan Shalat" ditambahkan di Beranda (bukan di grid akses cepat).
 • Halaman Arah Kiblat kini menampilkan ikon Ka'bah pada kompas dan kartu informasi.
