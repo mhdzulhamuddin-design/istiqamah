@@ -35,23 +35,23 @@ class CircleFeatureTile extends StatelessWidget {
   final bool onDark;
 
   /// Diameter lingkaran ikon.
-  static const double circleSize = 54;
+  static const double circleSize = 64;
 
   /// Ukuran label. 11px terlalu kecil untuk dibaca tanpa memiringkan kepala,
   /// dan itu salah satu alasan akses cepat terasa seperti aplikasi lama.
   static const double labelFontSize = 12;
 
   /// Panjang minimum sel grid. Nilainya mengikuti isi tile:
-  /// padding atas 2 + lingkaran 54 + jarak 8 + dua baris label
-  /// (12 * 1.2 * 2 = 28.8) + padding bawah 2 = 94.8.
+  /// padding atas 2 + lingkaran 64 + jarak 8 + dua baris label
+  /// (12 * 1.2 * 2 = 28.8) + padding bawah 2 = 104.8.
   ///
-  /// Bulatkan ke 98 supaya ada ruang lega dan tidak meluber 1px.
+  /// Bulatkan ke 110 supaya ada ruang lega dan tidak meluber 1px.
   ///
   /// Label memakai dua baris, bukan satu. Sebagian nama fitur panjang
   /// ("Pengaturan Murottal", "Kebijakan Privasi", "Kalender Hijriah") tidak
   /// muat di lebar satu sel dengan font 12, dan dengan satu baris plus
   /// ellipsis namanya jadi terpotong jadi tidak terbaca.
-  static const double cellExtent = 98;
+  static const double cellExtent = 110;
 
   /// Jumlah baris label. Dua baris cukup untuk nama fitur terpanjang di
   /// registry, tanpa perlu membuat sel terlalu tinggi.

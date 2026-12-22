@@ -622,7 +622,10 @@ Widget appFeatureIcon(
   double size = 54,
   String? asset,
 }) {
-  final padding = size * (asset != null ? 10 / 54 : 8 / 54);
+  // Aset ikon baru sudah memakai bingkai membulat sendiri, jadi paddingnya
+  // tipis agar simbol tampil besar di dalam wadah. Ikon Material tetap
+  // diberi ruang lebih karena glifnya tidak punya bingkai.
+  final padding = size * (asset != null ? 2 / 54 : 8 / 54);
   return Padding(
     padding: EdgeInsets.all(padding),
     child: appIcon(
