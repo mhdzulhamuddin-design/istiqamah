@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quranku/app/theme.dart';
+import 'package:quranku/core/app_features.dart';
 import 'package:quranku/core/settings_provider.dart';
 
 void main() {
@@ -34,5 +36,36 @@ void main() {
     expect(settings.headerPrimary, const Color(0xFF6A1B9A));
     expect(settings.headerGradient.colors.first, const Color(0xFF6A1B9A));
     settings.headerTheme.value = 'emerald';
+  });
+
+  testWidgets('gradasi ikon aset mengikuti tema terpilih', (tester) async {
+    final settings = SettingsProvider();
+    addTearDown(() => settings.headerTheme.value = 'emerald');
+
+    settings.headerTheme.value = 'maroon';
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: appIcon(
+            Icons.star_rounded,
+            asset: AppIconAssets.quran,
+            size: 48,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    BoxDecoration dekorasi() => tester
+        .widget<Container>(find.byType(Container).first)
+        .decoration! as BoxDecoration;
+
+    expect((dekorasi().gradient! as LinearGradient).colors.first,
+        const Color(0xFF8E1E1E));
+
+    settings.headerTheme.value = 'blue';
+    await tester.pump();
+    expect((dekorasi().gradient! as LinearGradient).colors.first,
+        const Color(0xFF1565C0));
   });
 }

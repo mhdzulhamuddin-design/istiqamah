@@ -104,6 +104,7 @@ class CircleFeatureTile extends StatelessWidget {
         color: warnaIkon,
         size: circleSize,
         asset: iconAsset,
+        circular: iconAsset != null,
       ),
     );
 

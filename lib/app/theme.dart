@@ -599,14 +599,44 @@ Widget appIcon(
   Color? color,
   double size = 24,
   String? asset,
+  bool circular = false,
 }) {
   if (asset != null) {
-    return Image.asset(
-      asset,
-      width: size,
-      height: size,
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.high,
+    // Aset ikon berisi simbol transparan; latar gradasi dan bingkai emas
+    // digambar di sini supaya warnanya mengikuti tema yang dipilih pengguna
+    // (emerald, toska, biru, ungu, marun, abu gelap, senja).
+    return ValueListenableBuilder<String>(
+      valueListenable: SettingsProvider().headerTheme,
+      builder: (context, _, __) {
+        final tema = SettingsProvider();
+        final radius = circular ? size / 2 : size * 0.24;
+        return Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [tema.headerPrimary, tema.headerDark],
+            ),
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(
+              color: AppColors.gold.withValues(alpha: 0.78),
+              width: size >= 40 ? 1.5 : 1,
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(radius),
+            child: Image.asset(
+              asset,
+              width: size,
+              height: size,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+            ),
+          ),
+        );
+      },
     );
   }
   return Icon(icon, color: color, size: size);
@@ -621,6 +651,7 @@ Widget appFeatureIcon(
   Color? color,
   double size = 54,
   String? asset,
+  bool circular = false,
 }) {
   // Aset ikon baru sudah memakai bingkai membulat sendiri, jadi paddingnya
   // tipis agar simbol tampil besar di dalam wadah. Ikon Material tetap
@@ -633,6 +664,7 @@ Widget appFeatureIcon(
       color: color,
       size: size - padding * 2,
       asset: asset,
+      circular: circular,
     ),
   );
 }
