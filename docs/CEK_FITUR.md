@@ -1,12 +1,12 @@
 # Hasil Cek Semua Fitur
 
-Diperiksa: 13 Desember 2026.
+Diperiksa: 25 Desember 2026.
 
 ## Ringkasan
-- **21 entri fitur** di `AppFeatures.all`, **20 ditampilkan** (`Lanjut Baca` disembunyikan).
+- **22 entri fitur** di `AppFeatures.all`, **21 ditampilkan** (`Lanjut Baca` disembunyikan).
 - **6 grup aktif**: Al-Qur'an, Sholat & Ibadah, Doa & Dzikir, Waktu & Navigasi, Murottal, Kabar.
-- **33 rute** terdaftar di `lib/app/app.dart`; semua rute fitur di registry punya padanan.
-- **1038 tes lolos**, `dart analyze lib` tanpa error/warning.
+- **38 rute** terdaftar di `lib/app/app.dart`; semua rute fitur di registry punya padanan.
+- **1025 tes lolos**, `dart analyze lib` tanpa error/warning.
 - Tidak ada fitur stub/`UnimplementedError`. Placeholder yang ada hanya untuk kondisi loading/gagal muat (gambar berita, thumbnail kajian, jadwal belum tersedia).
 
 ## Fitur di registry
@@ -19,17 +19,17 @@ Diperiksa: 13 Desember 2026.
 | Al-Qur'an | Riwayat Bacaan | `/reading-history` | Aktif | Riwayat ayat yang dibaca |
 | Sholat & Ibadah | Jadwal Shalat | `/prayer-times` | Aktif | Aladhan + cache; fallback saat offline |
 | Sholat & Ibadah | Istiqamah | `/istiqamah` | Aktif | Streak & target ibadah |
-| Sholat & Ibadah | Pengingat Sholat | `/prayer-reminders` | Aktif | Notifikasi sebelum/sesudah shalat |
+| Sholat & Ibadah | Pengingat Sholat | `/prayer-reminders` | Aktif | Notifikasi sebelum/sesudah + konfirmasi otomatis 60 menit setelah shalat |
 | Sholat & Ibadah | Panduan Sholat | `/panduan-sholat` | Aktif | Wudhu, syarat, tata cara, posisi |
-| Sholat & Ibadah | Tuntunan Shalat Lengkap | `/tuntunan-shalat` | Aktif | Pembaca PDF lokal (buku Risalah Tuntunan Shalat Lengkap) |
+| Sholat & Ibadah | Tuntunan Shalat | `/tuntunan-shalat` | Aktif | Kartu Beranda + pembaca PDF lokal (Risalah Tuntunan Shalat Lengkap) |
 | Sholat & Ibadah | Riwayat Sholat | `/prayer-history` | Aktif | Rekap kehadiran harian/mingguan/bulanan |
-| Sholat & Ibadah | Statistik Sholat | `/prayer-statistics` | Aktif | Grafik & persentase |
+| Sholat & Ibadah | Statistik Sholat | `/prayer-statistics` | Aktif | Grafik batang mingguan + persentase periode |
 | Sholat & Ibadah | Ubah Lokasi | `/location` | Aktif | Kota/kabupaten Indonesia + koordinat |
 | Sholat & Ibadah | Alarm Adzan | `/adhan-alarm` | Aktif | Suara native + pemutar dalam aplikasi |
 | Doa & Dzikir | Doa | `/doa` | Aktif | Kumpulan doa harian |
 | Doa & Dzikir | Tasbih | `/tasbih` | Aktif | Penghitung dzikir + target |
 | Waktu & Navigasi | Kalender Hijriah | `/calendar` | Aktif | Ummul Qura, agenda Hijriah, keterangan tanggal, check-in |
-| Waktu & Navigasi | Arah Kiblat | `/qiblat` | Aktif | Kompas + kalibrasi |
+| Waktu & Navigasi | Arah Kiblat | `/qiblat` | Aktif | Kompas bergaya emas + ikon Ka'bah, arah dinamis |
 | Murottal | Pemutar Murottal | `/audio-player` | Aktif | Per surah, sinkron ayat |
 | Murottal | Unduhan Murottal | `/audio-downloads` | Aktif | Kelola cache offline |
 | Murottal | Pengaturan Murottal | `/audio-settings` | Aktif | Auto scroll, repeat, smart continue |
@@ -42,7 +42,8 @@ Tidak ada entri untuk **Pencarian**, **Pengaturan**, dan **Bantuan**: ketiganya 
 - Beranda, Pencarian global, halaman Semua Fitur, Pengaturan, Edit Profil.
 - Akun: Masuk, Daftar, Lupa Sandi, Kartu Akun, sinkronisasi Firestore.
 - Pemberitahuan, Cadangan Data, Pusat Bantuan, Kebijakan Privasi, Kirim Masukan, Tentang Aplikasi (dari menu Pengaturan).
-- Splash, onboarding/slider, widget shalat, iklan (nonaktif di debug), tema gelap, ukuran font, dan bahasa (pemilih bahasa disembunyikan; UI selalu Indonesia).
+- Splash, onboarding/slider, widget shalat & ibadah hari ini, **tanpa iklan**, 7 pilihan tema warna (gradasi ikon mengikuti tema), tema gelap, ukuran font, dan bahasa (pemilih bahasa disembunyikan; UI selalu Indonesia).
+- Doa umum setelah shalat fardhu (13 rangkaian sesuai referensi NU Online) di halaman Jadwal Shalat.
 
 ## Fitur yang sudah dihapus
 - **Masjid Terdekat** — halaman, layanan, rute, dan tesnya dihapus.
