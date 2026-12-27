@@ -9,7 +9,7 @@ Diperiksa: 13 Desember 2026. **Dokumen ini menggantikan draf lama** di folder
 | Keaslian aplikasi & fitur utama | Siap |
 | Signing rilis (`key.properties` + `istiqamah-upload.jks`) | Siap |
 | Versi `1.0.0+4` (`versionCode = 4`) | Siap, naikkan tiap upload |
-| Ikon 512, feature graphic 1024×500, 6 screenshot | Siap; screenshot di-refresh 16 Des 2026 |
+| Ikon 512, feature graphic 1024×500, 6 screenshot | Siap; screenshot di-refresh 27 Des 2026 |
 | Kebijakan privasi HTML/Markdown | **Live**: `https://mhdzulhamuddin-design.github.io/istiqamah/privacy/` |
 | Jawaban Data Safety | Siap: `store/data_safety_answers.md` (ditulis ulang sesuai kode) |
 | Justifikasi izin | Siap: `store/justifikasi_izin.md` (ditulis ulang) |
